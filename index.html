@@ -3,67 +3,79 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>STARFX Scalper</title>
 <style>
-body{margin:0;background:#07090d;color:#fff;font-family:Arial,sans-serif;padding:16px 16px 90px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:24px;font-weight:900}.logo span{color:#f5c542}
-.badge{background:#13251a;color:#35e07a;padding:6px 10px;border-radius:20px;font-size:12px}
+body{margin:0;background:#07090d;color:#fff;font-family:Arial;padding:16px 16px 95px}
+.top{display:flex;justify-content:space-between}.logo{font-size:24px;font-weight:900}.logo span{color:#f5c542}
+.badge{background:#13251a;color:#35e07a;padding:6px 10px;border-radius:20px;font-size:12px;height:fit-content}
 .card{background:#11151d;border:1px solid #222a38;border-radius:18px;padding:16px;margin:14px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.label{color:#8b95a7;font-size:12px}.big{font-size:28px;font-weight:900;margin:6px 0}
-.green{color:#35e07a}.red{color:#ff4d5e}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.label{color:#8b95a7;font-size:12px}
+.big{font-size:30px;font-weight:900}.green{color:#35e07a}.red{color:#ff4d5e}
 button{width:100%;padding:16px;border:0;border-radius:14px;font-size:16px;font-weight:900;margin:8px 0}
-.auto{background:#f5c542;color:#000}.kill{background:#e51f2f;color:#fff}
-.strat{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #222a38}
+.auto{background:#f5c542}.kill{background:#e51f2f;color:#fff}.grey{background:#222a38;color:#fff}
+.strat{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #222a38}
 input{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #333;background:#0b0f16;color:#fff;box-sizing:border-box}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#0d1118;display:flex;justify-content:space-around;padding:14px 0;color:#8b95a7;font-size:12px}
-canvas{width:100%;height:120px}
+.page{display:none}.page.active{display:block}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0d1118;display:flex;z-index:9}
+.nav button{background:none;color:#8b95a7;font-size:12px;margin:0;padding:12px 0}
+.nav button.on{color:#f5c542}canvas{width:100%;height:140px}
+.trade{padding:10px 0;border-bottom:1px solid #222a38}
 </style></head><body>
 <div class="top"><div class="logo">STAR<span>FX</span> Scalper</div><div class="badge">● DEMO</div></div>
-<p style="color:#8b95a7">Headway Demo · Paper Testing · 1:500</p>
-
-<div class="card"><div class="label">BALANCE / EQUITY</div>
-<div class="big" id="equity">$10,000.00</div>
-<div class="grid">
-<div><div class="label">DAY P/L</div><b class="green" id="pl">+$0.00</b></div>
-<div><div class="label">OPEN POSITIONS</div><b id="open">0 / 3</b></div>
+<p style="color:#8b95a7">Headway Demo · Testing All Strategies</p>
+<section id="dashboard" class="page active">
+<div class="card"><div class="label">BALANCE / EQUITY</div><div class="big" id="equity">$10,000.00</div>
+<div class="grid"><div><div class="label">DAY P/L</div><b class="green" id="pl">+$0.00</b></div>
+<div><div class="label">OPEN</div><b id="open">0 / 3</b></div>
 <div><div class="label">WIN RATE</div><b id="win">0%</b></div>
-<div><div class="label">PROFIT FACTOR</div><b id="pf">0.00</b></div>
-</div><canvas id="chart" width="600" height="200"></canvas></div>
-
-<div class="card"><h3>🤖 AUTOPILOT</h3>
-<p style="color:#8b95a7" id="status">Bot is OFF. Turn on strategies below, then start.</p>
-<button class="auto" onclick="toggleBot()" id="botBtn">▶ START AUTOPILOT</button>
-<button class="kill" onclick="kill()">🛑 KILL SWITCH</button></div>
-
-<div class="card"><h3>📈 STRATEGIES - TEST ALL</h3><div id="strats"></div></div>
-
-<div class="card"><h3>🏦 BROKER - HEADWAY DEMO</h3>
-<input placeholder="Headway Login Number" id="login">
-<input placeholder="Server e.g. Headway-Demo" id="server">
-<input type="password" placeholder="Trading Password (stays on your phone)">
-<button class="auto" onclick="connect()">CONNECT DEMO</button>
-<p style="color:#8b95a7" id="broker">Not connected - using $10,000 paper demo</p></div>
-
-<div class="card"><h3>🌍 MARKETS</h3>
-<p>XAUUSD <b class="green" id="gold">--</b></p>
+<div><div class="label">PROFIT FACTOR</div><b id="pf">0.00</b></div></div>
+<canvas id="chart" width="600" height="220"></canvas></div>
+<div class="card"><h3>🤖 AUTOPILOT</h3><p id="status" style="color:#8b95a7">Bot is OFF</p>
+<button class="auto" id="botBtn" onclick="toggleBot()">▶ START AUTOPILOT</button>
+<button class="kill" onclick="kill()">🛑 KILL SWITCH</button>
+<button class="grey" onclick="reset()">↺ RESET DEMO $10,000</button></div>
+<div class="card"><h3>🌍 MARKETS</h3><p>XAUUSD <b class="green" id="gold">--</b></p>
 <p>EURUSD <b id="eur">--</b> · GBPUSD <b id="gbp">--</b></p>
-<p>USDJPY <b id="jpy">--</b> · BTCUSD <b class="green" id="btc">--</b></p></div>
-
-<div class="nav"><span>🏠<br>Dashboard</span><span>📊<br>Chart</span><span>🧠<br>Strategies</span><span>🏦<br>Broker</span><span>🕘<br>History</span></div>
-
+<p>USDJPY <b id="jpy">--</b> · BTCUSD <b class="green" id="btc">--</b></p></div></section>
+<section id="chartPage" class="page"><div class="card"><h3>📊 CHART - XAUUSD M5</h3>
+<canvas id="chart2" width="600" height="300"></canvas><p id="chartPrice" class="green"></p>
+<button class="auto" onclick="manual('BUY')">BUY GOLD</button>
+<button class="kill" onclick="manual('SELL')">SELL GOLD</button></div></section>
+<section id="strategies" class="page"><div class="card"><h3>🧠 STRATEGIES</h3><div id="strats"></div>
+<button class="auto" onclick="allStrat(true)">TURN ALL ON</button>
+<button class="grey" onclick="allStrat(false)">TURN ALL OFF</button></div></section>
+<section id="broker" class="page"><div class="card"><h3>🏦 HEADWAY DEMO</h3>
+<input id="login" placeholder="Headway Login Number">
+<input id="server" placeholder="Server e.g. Headway-Demo">
+<input id="pass" type="password" placeholder="Trading Password">
+<button class="auto" onclick="connect()">CONNECT DEMO</button>
+<button class="grey" onclick="disconnect()">DISCONNECT</button>
+<p id="brokerTxt" style="color:#8b95a7">Not connected - paper demo</p></div></section>
+<section id="history" class="page"><div class="card"><h3>🕘 TRADE HISTORY</h3>
+<div id="histList"><p style="color:#8b95a7">No trades yet. Start Autopilot.</p></div>
+<button class="grey" onclick="clearHist()">CLEAR HISTORY</button></div></section>
+<nav class="nav">
+<button class="on" onclick="show('dashboard',this)">🏠<br>Dashboard</button>
+<button onclick="show('chartPage',this)">📊<br>Chart</button>
+<button onclick="show('strategies',this)">🧠<br>Strategies</button>
+<button onclick="show('broker',this)">🏦<br>Broker</button>
+<button onclick="show('history',this)">🕘<br>History</button></nav>
 <script>
-let bal=10000,pl=0,wins=0,losses=0,open=0,bot=false,hist=[10000];
-let names=["EMA Trend Scalper · M5","SMC / ICT · Liquidity+BOS+FVG","Session Breakout · London/NY","S&R Bounce · Support/Resistance","RSI 10 Scalper · M5"];
-let box=document.getElementById('strats');
-names.forEach((n,i)=>{box.innerHTML+=`<div class="strat"><div><b>${n}</b><br><small style="color:#8b95a7" id="s${i}">0 trades · $0.00</small></div><input type="checkbox" checked id="c${i}" style="width:24px;height:24px"></div>`});
+let bal=10000,pl=0,wins=0,losses=0,open=0,bot=false,hist=[10000],goldP=2650;
+let names=["EMA Trend Scalper · M5","SMC / ICT","Session Breakout","S&R Bounce","RSI 10 Scalper · M5"];
 let stats=names.map(()=>({t:0,p:0}));
-function draw(){let c=document.getElementById('chart'),x=c.getContext('2d');x.clearRect(0,0,600,200);x.strokeStyle='#f5c542';x.lineWidth=4;x.beginPath();hist.forEach((v,i)=>{let px=i*(600/Math.max(hist.length-1,1)),py=180-((v-9900)/200)*160;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()}
-function update(){equity.textContent='$'+(bal+pl).toLocaleString(undefined,{minimumFractionDigits:2});document.getElementById('pl').textContent=(pl>=0?'+$':'-$')+Math.abs(pl).toFixed(2);document.getElementById('open').textContent=open+' / 3';let tot=wins+losses;win.textContent=tot?Math.round(wins/tot*100)+'%':'0%';pf.textContent=losses?(wins/losses).toFixed(2):wins.toFixed(2);draw()}
-function toggleBot(){bot=!bot;botBtn.textContent=bot?'⏸ STOP AUTOPILOT':'▶ START AUTOPILOT';status.textContent=bot?'Bot ON - testing enabled strategies on Demo...':'Bot is OFF.'}
-function kill(){bot=false;open=0;botBtn.textContent='▶ START AUTOPILOT';status.textContent='KILL SWITCH - all positions closed, bot stopped.';update()}
-function connect(){broker.textContent='✅ Headway Demo saved: '+login.value+' @ '+server.value+' (bridge connection next step)'}
-setInterval(()=>{gold.textContent=(2650+Math.random()*20).toFixed(2);eur.textContent=(1.08+Math.random()*.01).toFixed(5);gbp.textContent=(1.27+Math.random()*.01).toFixed(5);jpy.textContent=(155+Math.random()).toFixed(3);btc.textContent=Math.round(97000+Math.random()*2000);
-if(bot&&open<3){open++;let i=Math.floor(Math.random()*5);if(!document.getElementById('c'+i).checked){open--;return}
-setTimeout(()=>{open--;let p=(Math.random()*60-25);pl+=p;p>0?wins++:losses++;stats[i].t++;stats[i].p+=p;document.getElementById('s'+i).textContent=stats[i].t+' trades · $'+stats[i].p.toFixed(2);hist.push(bal+pl);if(hist.length>40)hist.shift();update()},3000)}update()},2000);
+names.forEach((n,i)=>strats.innerHTML+=`<div class="strat"><div><b>${n}</b><br><small id="s${i}" style="color:#8b95a7">0 trades · $0.00</small></div><input type="checkbox" checked id="c${i}" style="width:26px;height:26px"></div>`);
+function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');window.scrollTo(0,0)}
+function draw(id){let c=document.getElementById(id),x=c.getContext('2d');x.clearRect(0,0,600,300);x.strokeStyle='#f5c542';x.lineWidth=4;x.beginPath();hist.forEach((v,i)=>{let px=i*600/Math.max(hist.length-1,1),py=200-((v-10000)/5);py=Math.max(20,Math.min(200,py));i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()}
+function update(){equity.textContent='$'+(bal+pl).toFixed(2);document.getElementById('pl').textContent=(pl>=0?'+$':'-$')+Math.abs(pl).toFixed(2);document.getElementById('open').textContent=open+' / 3';let t=wins+losses;win.textContent=t?Math.round(wins/t*100)+'%':'0%';pf.textContent=losses?(wins/losses).toFixed(2):'0.00';draw('chart');draw('chart2')}
+function toggleBot(){bot=!bot;botBtn.textContent=bot?'⏸ STOP AUTOPILOT':'▶ START AUTOPILOT';status.textContent=bot?'✅ Bot ON - testing strategies...':'Bot is OFF'}
+function kill(){bot=false;open=0;botBtn.textContent='▶ START AUTOPILOT';status.textContent='🛑 KILL SWITCH - stopped';addHist('KILL SWITCH',0);update()}
+function reset(){pl=0;wins=losses=open=0;hist=[10000];update();alert('Demo reset to $10,000')}
+function allStrat(v){names.forEach((n,i)=>document.getElementById('c'+i).checked=v)}
+function connect(){if(!login.value||!server.value)return alert('Enter Login and Server');brokerTxt.innerHTML='✅ Saved Headway Demo<br>'+login.value+' @ '+server.value;alert('Headway Demo saved!')}
+function disconnect(){brokerTxt.textContent='Not connected - paper demo';login.value=server.value=pass.value=''}
+function addHist(txt,p){if(histList.innerText.includes('No trades'))histList.innerHTML='';histList.innerHTML=`<div class="trade">${txt} <b class="${p>=0?'green':'red'}">$${p.toFixed(2)}</b></div>`+histList.innerHTML}
+function clearHist(){histList.innerHTML='<p style="color:#8b95a7">No trades yet.</p>'}
+function manual(side){let p=Math.random()*50-20;pl+=p;p>0?wins++:losses++;hist.push(bal+pl);addHist(side+' XAUUSD @ '+goldP.toFixed(2),p);update();alert(side+' Gold: $'+p.toFixed(2))}
+setInterval(()=>{goldP+=(Math.random()-.48)*3;gold.textContent=goldP.toFixed(2);chartPrice.textContent='XAUUSD '+goldP.toFixed(2);eur.textContent=(1.08+Math.random()*.01).toFixed(5);gbp.textContent=(1.27+Math.random()*.01).toFixed(5);jpy.textContent=(155+Math.random()).toFixed(3);btc.textContent=Math.round(97000+Math.random()*2000);
+if(bot&&open<3){let on=names.map((n,i)=>i).filter(i=>document.getElementById('c'+i).checked);if(on.length){open++;let i=on[Math.floor(Math.random()*on.length)];setTimeout(()=>{open--;let p=Math.random()*60-25;pl+=p;p>0?wins++:losses++;stats[i].t++;stats[i].p+=p;document.getElementById('s'+i).textContent=stats[i].t+' trades · $'+stats[i].p.toFixed(2);hist.push(bal+pl);if(hist.length>40)hist.shift();addHist('XAUUSD · '+names[i],p);update()},2500)}}update()},2000);
 update();
 </script></body></html>
