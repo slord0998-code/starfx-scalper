@@ -1,0 +1,21 @@
+{
+  "balance": 10,
+  "open_trade": null,
+  "history": [],
+  "prices": [
+    3566.209961
+  ],
+  "stats": {},
+  "consecutive_losses": 0,
+  "ai_paused": false,
+  "ai_reason": "",
+  "shadow": {
+    "trades": 0,
+    "profit": 0,
+    "active": false,
+    "params": {}
+  },
+  "last_run": "2026-12-31T07:27:08.749842+00:00",
+  "last_price": 3566.209961,
+  "volatility": 0
+}
