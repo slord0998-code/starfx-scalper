@@ -77,7 +77,8 @@
     3550.73999,
     3554.52002,
     3551.75,
-    3554.780029
+    3554.780029,
+    3551.75
   ],
   "stats": {
     "mixed_vote": {
@@ -95,20 +96,20 @@
     "active": false,
     "params": {}
   },
-  "last_run": "2026-12-31T13:18:22.195746+00:00",
-  "last_price": 3554.780029,
-  "volatility": 6.9361,
+  "last_run": "2026-12-31T13:23:24.452248+00:00",
+  "last_price": 3551.75,
+  "volatility": 6.8171,
   "votes": {
     "ema_trend": "SELL",
     "rsi": "SELL",
     "smc": "HOLD",
-    "sr_bounce": "HOLD",
+    "sr_bounce": "BUY",
     "session_breakout": "HOLD"
   },
-  "rsi": 31.99,
-  "ema9": 3554.6,
-  "ema21": 3558.38,
-  "signal": "CLOSED SL",
-  "reason": "SELL closed SL pnl -0.03, cooldown 2 cycles",
-  "cooldown": 2
+  "rsi": 24.81,
+  "ema9": 3554.03,
+  "ema21": 3557.78,
+  "signal": "COOLDOWN",
+  "reason": "Waiting 2 cycle(s) after close",
+  "cooldown": 1
 }
