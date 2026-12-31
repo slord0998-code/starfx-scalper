@@ -1,108 +1,93 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>StarFX Scalper</title>
-<style>
-body{margin:0;font-family:Arial,sans-serif;background:#0b0e14;color:#e6e6e6;padding:14px}
-h1{font-size:24px;margin:4px 0}.sub{color:#8b93a7;font-size:13px;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{background:#151a24;border:1px solid #263044;border-radius:14px;padding:14px;margin-bottom:10px}
-.label{color:#8b93a7;font-size:12px;text-transform:uppercase}
-.big{font-size:28px;font-weight:bold;margin-top:4px}
-.buy{color:#22c55e}.sell{color:#ef4444}.hold{color:#eab308}
-.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #222b3d}
-.row:last-child{border:0}canvas{width:100%;height:180px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:7px 4px;border-bottom:1px solid #222b3d;text-align:left}
-.badge{padding:3px 9px;border-radius:20px;background:#263044;font-size:12px}
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STARFX</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0b0f17;color:#fff;font-family:Arial;padding:14px 14px 86px}
+.card{background:#151c2b;border-radius:16px;padding:16px;margin:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:#1d2740;border-radius:14px;padding:14px}.big{font-size:28px;font-weight:bold}.g{color:#2ee66b}.r{color:#ff4d5e}.y{color:#ffd23f}
+small{color:#9fb0cc}.btn{display:block;background:#24365e;color:#fff;text-decoration:none;text-align:center;padding:15px;border-radius:14px;margin:10px 0;font-weight:bold}
+nav{position:fixed;left:0;right:0;bottom:0;background:#111827;display:grid;grid-template-columns:repeat(5,1fr);padding:8px;gap:6px}
+nav button{background:#1d2740;color:#fff;border:0;border-radius:12px;padding:12px 2px;font-weight:bold}nav button.on{background:#2ee66b;color:#000}
+.view{display:none}.view.on{display:block}canvas{width:100%;background:#0b0f17;border-radius:12px}pre{white-space:pre-wrap;color:#cfe0ff}
+.row{display:flex;justify-content:space-between;border-bottom:1px solid #26324d;padding:11px 0}
 </style></head><body>
-<h1>⭐ StarFX Scalper</h1>
-<div class="sub">XAU/USD cloud bot • auto-refresh 30s • <span id="updated">loading</span></div>
+<h2>⭐ STARFX SCALPER</h2><small id="upd">Loading...</small>
 
+<section id="home" class="view on">
+<div class="card"><small>GOLD XAU/USD</small><div class="big" id="price">-</div><div id="signal" class="big y">-</div><small id="reason"></small></div>
 <div class="grid">
-<div class="card"><div class="label">Gold Price</div><div class="big" id="price">--</div></div>
-<div class="card"><div class="label">Signal</div><div class="big" id="signal">--</div></div>
-<div class="card"><div class="label">Balance</div><div class="big" id="balance">--</div></div>
-<div class="card"><div class="label">Floating P/L</div><div class="big" id="floating">$0.00</div></div>
+<div class="box"><small>BALANCE</small><div class="big" id="bal">-</div></div>
+<div class="box"><small>FLOATING</small><div class="big" id="float">-</div></div>
+<div class="box"><small>RSI</small><div class="big" id="rsi">-</div></div>
+<div class="box"><small>PRICES</small><div class="big" id="count">-</div></div>
 </div>
+<div class="card"><small>PRICE CHART</small><canvas id="chart" width="700" height="280"></canvas></div>
+<div class="card"><small>OPEN POSITION</small><div id="open">None</div></div>
+</section>
 
-<div class="card"><div class="label">Open Position</div><div id="position">No open position</div></div>
+<section id="stats" class="view"><div id="statsBox"></div>
+<div class="card"><small>EQUITY CURVE</small><canvas id="eq" width="700" height="260"></canvas></div></section>
 
-<div class="card"><div class="label">Price Chart</div><canvas id="chart" width="700" height="360"></canvas></div>
+<section id="history" class="view"><div class="card"><h3>Trade History</h3><div id="hist"></div></div></section>
 
-<div class="card"><div class="label">Bot Decision</div>
-<div class="row"><span>Reason</span><b id="reason">--</b></div>
-<div class="row"><span>RSI</span><b id="rsi">--</b></div>
-<div class="row"><span>EMA 9 / 21</span><b id="ema">--</b></div>
-<div class="row"><span>Volatility</span><b id="vol">--</b></div>
-<div class="row"><span>Prices Collected</span><b id="count">--</b></div>
-<div id="votes"></div></div>
+<section id="bot" class="view">
+<div class="card"><h3>Bot Brain</h3><div id="votes"></div><pre id="brain"></pre></div>
+<a class="btn" target="_blank" href="https://github.com/slord0998-code/starfx-scalper/actions">▶️ START / CHECK BOT RUN</a>
+<a class="btn" target="_blank" href="https://github.com/slord0998-code/starfx-scalper/blob/main/bot.py">🧠 EDIT BOT.PY</a>
+<a class="btn" target="_blank" href="https://github.com/slord0998-code/starfx-scalper/blob/main/state.json">💾 VIEW STATE.JSON</a>
+</section>
 
-<div class="card"><div class="label">Performance</div>
-<div class="row"><span>Closed Trades</span><b id="trades">0</b></div>
-<div class="row"><span>Wins / Losses</span><b id="wl">0 / 0</b></div>
-<div class="row"><span>Win Rate</span><b id="winrate">0%</b></div>
-<div class="row"><span>Realized P/L</span><b id="realized">$0.00</b></div></div>
+<section id="settings" class="view">
+<div class="card"><h3>Settings</h3><pre id="cfg">Loading...</pre></div>
+<a class="btn" target="_blank" href="https://github.com/slord0998-code/starfx-scalper/blob/main/config.json">⚙️ EDIT TP / SL CONFIG</a>
+<a class="btn" target="_blank" href="https://github.com/slord0998-code/starfx-scalper">📁 OPEN GITHUB REPO</a>
+<div class="card"><small>LEVEL</small><div class="big y">Level 4</div><small>Collect 20 trades, then tune. Level 5 is demo broker.</small></div>
+</section>
 
-<div class="card"><div class="label">Trade History</div><div id="history">No closed trades yet</div></div>
+<nav>
+<button class="on" onclick="tab('home',this)">🏠<br>Home</button>
+<button onclick="tab('stats',this)">📊<br>Stats</button>
+<button onclick="tab('history',this)">🧾<br>History</button>
+<button onclick="tab('bot',this)">🤖<br>Bot</button>
+<button onclick="tab('settings',this)">⚙️<br>Settings</button>
+</nav>
 
 <script>
-const $=id=>document.getElementById(id);
-const money=n=>"$"+Number(n||0).toFixed(2);
-function drawChart(prices){
- const c=$("chart"),x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);
- if(prices.length<2)return;
- const min=Math.min(...prices),max=Math.max(...prices),pad=(max-min)*.15||1;
- x.strokeStyle="#f5c542";x.lineWidth=4;x.beginPath();
- prices.forEach((p,i)=>{
-  const px=i/(prices.length-1)*(c.width-30)+15;
-  const py=c.height-20-((p-min+pad)/((max-min)+pad*2))*(c.height-40);
-  i?x.lineTo(px,py):x.moveTo(px,py);
- });x.stroke();
- x.fillStyle="#8b93a7";x.font="24px Arial";
- x.fillText(max.toFixed(2),15,30);x.fillText(min.toFixed(2),15,c.height-8);
-}
+let S={};
+function tab(id,b){document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));document.getElementById(id).classList.add('on');
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw()}
+function money(n){return (n<0?'-$':'$')+Math.abs(n).toFixed(2)}
+function line(id,pts,color){const c=document.getElementById(id);if(!c||pts.length<2)return;const x=c.getContext('2d');x.clearRect(0,0,700,280);
+let mn=Math.min(...pts),mx=Math.max(...pts),pad=(mx-mn)*.15||1;mn-=pad;mx+=pad;x.strokeStyle=color;x.lineWidth=4;x.beginPath();
+pts.forEach((p,i)=>{let px=15+i*670/(pts.length-1),py=255-(p-mn)/(mx-mn)*230;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()}
+function draw(){let p=(S.prices||[]).map(x=>typeof x=='object'?x.price:x);line('chart',p.slice(-60),'#ffd23f');
+let b=10,pts=[10];(S.history||[]).forEach(h=>{b+=h.pnl;pts.push(b)});line('eq',pts,'#2ee66b')}
 async function load(){
- try{
-  const s=await (await fetch("state.json?v="+Date.now())).json();
-  const price=Number(s.last_price||0),prices=(s.prices||[]).map(Number);
-  $("price").textContent=money(price);
-  $("signal").textContent=s.signal||"Waiting";
-  $("signal").className="big "+((s.signal||"").includes("BUY")?"buy":(s.signal||"").includes("SELL")?"sell":"hold");
-  $("balance").textContent=money(s.balance);
-  $("reason").textContent=s.reason||"--";
-  $("rsi").textContent=s.rsi??"--";
-  $("ema").textContent=(s.ema9??"--")+" / "+(s.ema21??"--");
-  $("vol").textContent=s.volatility??"--";
-  $("count").textContent=prices.length;
-  $("updated").textContent="updated "+new Date().toLocaleTimeString();
-  drawChart(prices);
-
-  $("votes").innerHTML=Object.entries(s.votes||{}).map(([k,v])=>
-   `<div class="row"><span>${k}</span><span class="badge ${v==="BUY"?"buy":v==="SELL"?"sell":"hold"}">${v}</span></div>`).join("");
-
-  const t=s.open_trade;let floating=0;
-  if(t){
-   const diff=t.side==="BUY"?price-t.entry:t.entry-price;
-   floating=diff*0.1;
-   $("position").innerHTML=`
-   <div class="row"><span>Side</span><b class="${t.side==="BUY"?"buy":"sell"}">${t.side} XAU/USD</b></div>
-   <div class="row"><span>Entry</span><b>${money(t.entry)}</b></div>
-   <div class="row"><span>Current</span><b>${money(price)}</b></div>
-   <div class="row"><span>Take Profit</span><b class="buy">${money(t.tp)}</b></div>
-   <div class="row"><span>Stop Loss</span><b class="sell">${money(t.sl)}</b></div>
-   <div class="row"><span>Opened</span><b>${new Date(t.opened_at).toLocaleString()}</b></div>`;
-  }else $("position").textContent="No open position";
-  $("floating").textContent=money(floating);
-  $("floating").className="big "+(floating>=0?"buy":"sell");
-
-  const h=s.history||[],wins=h.filter(x=>x.pnl>0).length,losses=h.filter(x=>x.pnl<=0).length;
-  $("trades").textContent=h.length;$("wl").textContent=wins+" / "+losses;
-  $("winrate").textContent=h.length?Math.round(wins/h.length*100)+"%":"0%";
-  $("realized").textContent=money(h.reduce((a,x)=>a+Number(x.pnl||0),0));
-  if(h.length)$("history").innerHTML="<table><tr><th>Side</th><th>Entry</th><th>Exit</th><th>Result</th><th>P/L</th></tr>"+
-   h.slice().reverse().map(x=>`<tr><td>${x.side}</td><td>${money(x.entry)}</td><td>${money(x.exit)}</td><td>${x.result}</td><td>${money(x.pnl)}</td></tr>`).join("")+"</table>";
- }catch(e){$("updated").textContent="state.json loading error";}
-}
+S=await(await fetch('state.json?t='+Date.now())).json();
+let h=S.history||[],w=h.filter(x=>x.pnl>0),l=h.filter(x=>x.pnl<=0);
+let net=h.reduce((a,x)=>a+x.pnl,0),gw=w.reduce((a,x)=>a+x.pnl,0),gl=Math.abs(l.reduce((a,x)=>a+x.pnl,0));
+let wr=h.length?w.length/h.length*100:0,pf=gl?gw/gl:gw,exp=h.length?net/h.length:0;
+upd.textContent='Updated '+new Date(S.last_run).toLocaleTimeString();
+price.textContent='$'+Number(S.last_price).toFixed(2);signal.textContent=S.signal||'-';reason.textContent=S.reason||'';
+bal.textContent=money(S.balance||10);rsi.textContent=S.rsi??'-';count.textContent=(S.prices||[]).length;
+let t=S.open_trade,f=0;
+if(t){f=((t.side=='BUY'?S.last_price-t.entry:t.entry-S.last_price)*.1);
+open.innerHTML=`<div class="big ${t.side=='BUY'?'g':'r'}">${t.side} $${t.entry}</div>
+<div class="row"><span>Take Profit</span><b class="g">$${t.tp}</b></div>
+<div class="row"><span>Stop Loss ${t.breakeven?'(breakeven 🛡️)':''}</span><b class="r">$${t.sl}</b></div>`}
+else open.innerHTML='<div class="big">No position</div><small>Waiting for signal / cooldown</small>';
+float.textContent=money(f);float.className='big '+(f>=0?'g':'r');
+statsBox.innerHTML=`<div class="card"><small>VERDICT</small><div class="big y">${h.length<20?'COLLECTING '+h.length+'/20 TRADES':pf>1.3?'EDGE CONFIRMED ✅':'NO EDGE YET ⚠️'}</div></div>
+<div class="grid">
+<div class="box"><small>WIN RATE</small><div class="big">${wr.toFixed(1)}%</div><small>${w.length}W ${l.length}L</small></div>
+<div class="box"><small>NET P/L</small><div class="big ${net>=0?'g':'r'}">${money(net)}</div></div>
+<div class="box"><small>PROFIT FACTOR</small><div class="big">${pf.toFixed(2)}</div></div>
+<div class="box"><small>EXPECTANCY</small><div class="big ${exp>=0?'g':'r'}">${money(exp)}</div></div>
+<div class="box"><small>AVG WIN</small><div class="big g">${money(w.length?gw/w.length:0)}</div></div>
+<div class="box"><small>AVG LOSS</small><div class="big r">-${money(l.length?gl/l.length:0).slice(0)}</div></div>
+</div>`;
+hist.innerHTML=h.length?[...h].reverse().map(x=>`<div class="row"><span><b>${x.side}</b> $${x.entry} → $${x.exit}<br><small>${x.result} ${new Date(x.closed_at).toLocaleString()}</small></span><b class="${x.pnl>=0?'g':'r'}">${money(x.pnl)}</b></div>`).join(''):'No trades yet';
+votes.innerHTML=Object.entries(S.votes||{}).map(([k,v])=>`<div class="row"><span>${k}</span><b>${v}</b></div>`).join('');
+brain.textContent=`EMA9 ${S.ema9}\nEMA21 ${S.ema21}\nRSI ${S.rsi}\nVolatility ${S.volatility}\nCooldown ${S.cooldown||0}\nStrategy stats ${JSON.stringify(S.stats||{},null,2)}`;
+try{cfg.textContent=JSON.stringify(await(await fetch('config.json?t='+Date.now())).json(),null,2)}catch(e){cfg.textContent='No config'}
+draw()}
 load();setInterval(load,30000);
 </script></body></html>
