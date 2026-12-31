@@ -1,12 +1,23 @@
-name: StarFX Scalper
-on: [workflow_dispatch]
+name: StarFx Scalper
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
 jobs:
-  scalp:
+  run:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: pip install websockets
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install websocket-client
       - run: python scalper.py
         env:
           DERIV_TOKEN: ${{ secrets.DERIV_TOKEN }}
+      - run: |
+          git config user.name "starfx-bot"
+          git config user.email "bot@starfx.local"
+          git add status.json
+          git commit -m "update status" || echo "no change"
+          git push
