@@ -38,7 +38,8 @@
     3565.649902,
     3563.790039,
     3562.669922,
-    3556.51001
+    3556.51001,
+    3556.25
   ],
   "stats": {},
   "consecutive_losses": 0,
@@ -50,9 +51,9 @@
     "active": false,
     "params": {}
   },
-  "last_run": "2026-12-31T10:18:38.865699+00:00",
-  "last_price": 3556.51001,
-  "volatility": 3.5758,
+  "last_run": "2026-12-31T10:23:40.389925+00:00",
+  "last_price": 3556.25,
+  "volatility": 3.7357,
   "votes": {
     "ema_trend": "SELL",
     "rsi": "SELL",
