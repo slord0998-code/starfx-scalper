@@ -1,71 +1,71 @@
 {
   "symbol": "R_100",
-  "price": 305.41,
-  "balance": 9867.31,
+  "price": 304.23,
+  "balance": 9874.79,
   "pnl": 7.48,
   "wins": 6,
   "losses": 4,
   "trades": [
     {
       "direction": "PUT",
-      "price": 305.41,
+      "price": 304.23,
       "stake": 5,
       "profit": -5.0
     },
     {
+      "direction": "PUT",
+      "price": 304.19,
+      "stake": 5,
+      "profit": -5.0
+    },
+    {
+      "direction": "PUT",
+      "price": 304.34,
+      "stake": 5,
+      "profit": 4.58
+    },
+    {
       "direction": "CALL",
+      "price": 304.5,
+      "stake": 5,
+      "profit": -5.0
+    },
+    {
+      "direction": "PUT",
+      "price": 304.13,
+      "stake": 5,
+      "profit": -5.0
+    },
+    {
+      "direction": "PUT",
+      "price": 304.43,
+      "stake": 5,
+      "profit": 4.58
+    },
+    {
+      "direction": "PUT",
+      "price": 304.83,
+      "stake": 5,
+      "profit": 4.58
+    },
+    {
+      "direction": "PUT",
+      "price": 305.08,
+      "stake": 5,
+      "profit": 4.58
+    },
+    {
+      "direction": "PUT",
+      "price": 305.33,
+      "stake": 5,
+      "profit": 4.58
+    },
+    {
+      "direction": "PUT",
       "price": 305.55,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "CALL",
-      "price": 305.8,
-      "stake": 5,
-      "profit": -5.0
-    },
-    {
-      "direction": "CALL",
-      "price": 305.5,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "PUT",
-      "price": 305.3,
-      "stake": 5,
-      "profit": -5.0
-    },
-    {
-      "direction": "PUT",
-      "price": 305.53,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "PUT",
-      "price": 305.55,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "PUT",
-      "price": 305.64,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "CALL",
-      "price": 305.9,
-      "stake": 5,
-      "profit": -5.0
-    },
-    {
-      "direction": "CALL",
-      "price": 305.82,
       "stake": 5,
       "profit": 4.58
     }
   ],
-  "updated": "2026-12-31 23:00:24 UTC"
+  "updated": "2026-12-31 23:21:04 UTC"
 }
