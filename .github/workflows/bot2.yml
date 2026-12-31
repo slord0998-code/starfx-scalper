@@ -1,0 +1,30 @@
+name: STARFX Cloud Bot V2
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  trade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          git config user.name "starfx-bot"
+          git config user.email "bot@starfx.local"
+          for i in $(seq 1 11); do
+            echo "Run $i at $(date -u)"
+            python bot.py || true
+            git add state.json
+            git diff --cached --quiet || git commit -m "bot update $i"
+            git pull --rebase origin main || true
+            git push || true
+            if [ "$i" -lt 11 ]; then sleep 300; fi
+          done
