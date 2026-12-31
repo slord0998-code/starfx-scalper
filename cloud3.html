@@ -1,0 +1,85 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STARFX Cloud3</title>
+<style>
+body{background:#070b14;color:#fff;font-family:Arial;margin:0;padding:16px}
+.card{background:#111827;border:1px solid #263247;border-radius:18px;padding:16px;margin:12px 0}
+h1{color:#f5c542;margin:4px 0}.big{font-size:34px;font-weight:bold}
+button{background:#f5c542;border:0;border-radius:12px;padding:14px;font-weight:bold;width:100%;margin:6px 0}
+.green{background:#22c55e}.red{background:#ef4444;color:#fff}.dark{background:#263247;color:#fff}
+input{width:100%;box-sizing:border-box;padding:13px;border-radius:10px;border:1px solid #334155;background:#0b1220;color:#fff}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #263247}
+.sw{width:58px;height:32px;border-radius:20px;background:#475569;position:relative;flex:none}
+.sw:after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}
+.sw.on{background:#22c55e}.sw.on:after{left:29px}
+small{color:#94a3b8}#msg{color:#f5c542;min-height:20px}
+</style></head><body>
+<h1>⭐ STARFX CLOUD3</h1><small>Real in-app controls</small>
+<div class="card"><small>GOLD / STATE</small><div class="big" id="price">Loading...</div>
+<div id="state">...</div><button onclick="loadState()">↻ REFRESH</button></div>
+
+<div class="card"><h3>🔐 App Token</h3>
+<input id="tok" type="password" placeholder="Paste GitHub token here only">
+<button class="dark" onclick="saveTok()">SAVE TOKEN ON THIS PHONE</button>
+<small>Stored only in this browser. Never share it.</small></div>
+
+<div class="card"><h3>🎛 Strategy Switches</h3><div id="switches">Loading config...</div></div>
+
+<div class="card"><h3>🤖 Bot Control</h3>
+<button class="green" onclick="runBot()">▶ RUN BOT NOW</button>
+<div id="msg"></div></div>
+
+<script>
+const OWNER="slord0998-code",REPO="starfx-scalper";
+const api=`https://api.github.com/repos/${OWNER}/${REPO}`;
+let cfg={},cfgSha="";
+const msg=t=>document.getElementById("msg").textContent=t;
+const token=()=>localStorage.getItem("starfx_token")||"";
+document.getElementById("tok").value=token()?"••••••••••••":"";
+function saveTok(){let v=document.getElementById("tok").value.trim();
+ if(v&&!v.includes("•"))localStorage.setItem("starfx_token",v);
+ msg("✅ Token saved on phone");loadConfig();}
+function headers(){return {"Authorization":"Bearer "+token(),"Accept":"application/vnd.github+json","Content-Type":"application/json"}}
+async function loadState(){
+ try{let r=await fetch("state.json?t="+Date.now());let s=await r.json();
+ document.getElementById("price").textContent="$"+(s.price||s.last_price||s.gold||"--");
+ let hist=s.prices||s.history||s.price_history||[];
+ document.getElementById("state").innerHTML=
+ "Balance: <b>$"+(s.balance??s.equity??"--")+"</b><br>"+
+ "Learning: <b>"+hist.length+"/20 prices</b><br>"+
+ "Last run: <b>"+(s.last_run||s.updated_at||s.time||"--")+"</b><br>"+
+ "Signal: <b>"+(s.signal||s.last_signal||"Waiting")+"</b>";
+ }catch(e){document.getElementById("state").textContent="State load failed"}}
+async function loadConfig(){
+ try{
+  if(token()){let r=await fetch(api+"/contents/config.json",{headers:headers()});
+   let d=await r.json();cfgSha=d.sha;cfg=JSON.parse(atob(d.content.replace(/\n/g,"")));}
+  else{let r=await fetch("config.json?t="+Date.now());cfg=await r.json();}
+  renderSwitches();
+ }catch(e){document.getElementById("switches").textContent="Config load failed"}}
+function paths(o,p="",out=[]){for(let k in o){let path=p?p+"."+k:k;
+ if(typeof o[k]==="boolean")out.push([path,o[k]]);
+ else if(o[k]&&typeof o[k]==="object"&&!Array.isArray(o[k]))paths(o[k],path,out);}return out}
+function renderSwitches(){
+ let list=paths(cfg);
+ document.getElementById("switches").innerHTML=list.length?list.map(([p,v])=>
+ `<div class="row"><span>${p.replaceAll("_"," ").toUpperCase()}<br><small>${v?"ON":"OFF"}</small></span>
+ <div class="sw ${v?"on":""}" onclick="toggleCfg('${p}')"></div></div>`).join("")
+ :"No ON/OFF settings found in config.json";}
+function setPath(o,p,v){let a=p.split(".");while(a.length>1)o=o[a.shift()];o[a[0]]=v}
+function getPath(o,p){return p.split(".").reduce((x,k)=>x[k],o)}
+async function toggleCfg(p){
+ if(!token()){msg("⚠️ Save token first");return}
+ setPath(cfg,p,!getPath(cfg,p));renderSwitches();msg("Saving "+p+"...");
+ let g=await fetch(api+"/contents/config.json",{headers:headers()});let d=await g.json();
+ let body={message:"app toggle "+p,content:btoa(JSON.stringify(cfg,null,2)),sha:d.sha,branch:"main"};
+ let r=await fetch(api+"/contents/config.json",{method:"PUT",headers:headers(),body:JSON.stringify(body)});
+ msg(r.ok?"✅ Saved: "+p+" = "+getPath(cfg,p):"❌ Save failed "+r.status);
+ if(!r.ok)loadConfig();}
+async function runBot(){
+ if(!token()){msg("⚠️ Save token first");return}
+ msg("Starting bot...");
+ let r=await fetch(api+"/actions/workflows/bot2.yml/dispatches",
+ {method:"POST",headers:headers(),body:JSON.stringify({ref:"main"})});
+ msg(r.status===204?"✅ Bot started inside app":"❌ Run failed "+r.status);}
+loadState();loadConfig();setInterval(loadState,30000);
+</script></body></html>
