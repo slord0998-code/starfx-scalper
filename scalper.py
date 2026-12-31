@@ -43,7 +43,7 @@ for i in range(MAX_TRADES):
     print(f"Trade {i+1}: {price} -> {direction}", flush=True)
     buy = send({"buy": 1, "price": STAKE, "parameters": {
         "amount": STAKE, "basis": "stake", "contract_type": direction,
-        "currency": "USD", "duration": 5, "duration_unit": "t", "symbol": SYMBOL}})
+          "currency": "USD", "duration": 5, "duration_unit": "t", "underlying_symbol": SYMBOL}})
     print("Buy:", buy, flush=True)
     if "error" in buy: break
     time.sleep(12)
