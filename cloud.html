@@ -22,14 +22,4 @@ async function load(){
  bal.textContent="$"+s.balance.toFixed(2);
  price.textContent="Gold: "+s.last_price.toFixed(2);
  run.textContent="Last run: "+new Date(s.last_run).toLocaleTimeString();
- ai.textContent=s.ai_paused?"⏸ PAUSED":"▶ RUNNING";
- ai.className="big "+(s.ai_paused?"red":"green");
- reason.textContent=s.ai_reason||"Adaptive AI watching market";
- collect.textContent="Learning prices: "+s.prices.length+" / 20"+(s.prices.length>=20?" ✅ Ready to trade":"");
- trade.textContent=s.open_trade?JSON.stringify(s.open_trade,null,2):"None - waiting for setup";
- let st=Object.entries(s.stats||{});
- stats.innerHTML=st.length?st.map(([k,v])=>k+": "+v.trades+" trades, "+v.wins+" wins, $"+v.profit).join("<br>"):"No trades yet";
- hist.innerHTML=s.history.length?s.history.slice().reverse().map(t=>t.strategy+" "+t.side+" $"+t.pnl).join("<br>"):"No closed trades";
-}
-load();setInterval(load,30000);
-</script></body></html>
+ ai.textContent=s.ai_paused
