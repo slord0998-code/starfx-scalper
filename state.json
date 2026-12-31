@@ -118,7 +118,8 @@
     3584.959961,
     3584.600098,
     3578.610107,
-    3581.969971
+    3581.969971,
+    3586.02002
   ],
   "stats": {
     "mixed_vote": {
@@ -138,21 +139,21 @@
   "shadow": {
     "active": false
   },
-  "last_run": "2026-12-31T14:48:36.704414+00:00",
-  "last_price": 3581.969971,
-  "volatility": 13.2209,
+  "last_run": "2026-12-31T14:53:38.505286+00:00",
+  "last_price": 3586.02002,
+  "volatility": 13.1976,
   "votes": {
     "ema_trend": "BUY",
     "big_trend": "BUY",
     "rsi": "BUY",
     "smc": "HOLD",
-    "sr_bounce": "HOLD",
+    "sr_bounce": "SELL",
     "session_breakout": "HOLD"
   },
-  "rsi": 74.75,
-  "ema9": 3580.12,
-  "ema21": 3573.41,
+  "rsi": 75.06,
+  "ema9": 3581.3,
+  "ema21": 3574.56,
   "signal": "HOLD",
-  "reason": "BUY blocked RSI 74.8 too hot",
+  "reason": "BUY blocked RSI 75.1 too hot",
   "cooldown": 0
 }
