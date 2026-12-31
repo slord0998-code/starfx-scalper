@@ -1,0 +1,24 @@
+{
+  "symbol": "XAUUSD",
+  "timeframe_minutes": 5,
+  "starting_balance": 10,
+  "strategies": {
+    "sr_bounce": true,
+    "session_breakout": true,
+    "ema_trend": false,
+    "smc_ict": false,
+    "rsi": false
+  },
+  "adaptive_ai": true,
+  "ai_mode": "auto",
+  "ai_can_pause_all": true,
+  "ai_strategy_lab": true,
+  "ai_shadow_trades_required": 15,
+  "risk": {
+    "risk_per_trade_percent": 2,
+    "max_daily_loss_percent": 6,
+    "max_consecutive_losses": 5,
+    "base_tp_usd": 4,
+    "base_sl_usd": 2
+  }
+}
