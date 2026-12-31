@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STARFX Cloud</title>
+<style>
+body{background:#0b0f1a;color:#fff;font-family:Arial;padding:16px}
+.card{background:#151c2e;border-radius:16px;padding:16px;margin:12px 0}
+.big{font-size:34px;font-weight:bold}.gold{color:#ffd54a}
+.green{color:#2ecc71}.red{color:#ff5252}small{color:#9aa4b2}
+</style></head><body>
+<h2>⭐ STARFX CLOUD BOT</h2>
+<div class="card"><small>BALANCE</small><div class="big gold" id="bal">Loading...</div>
+<div id="price"></div><div id="run"></div></div>
+<div class="card"><small>AI STATUS</small><div class="big" id="ai">-</div><div id="reason"></div>
+<div id="collect"></div></div>
+<div class="card"><small>OPEN TRADE</small><div id="trade">None</div></div>
+<div class="card"><small>STRATEGY STATS</small><div id="stats">No trades yet</div></div>
+<div class="card"><small>HISTORY</small><div id="hist">No closed trades</div></div>
+<script>
+async function load(){
+ let r=await fetch("https://raw.githubusercontent.com/slord0998-code/starfx-scalper/main/state.json?t="+Date.now());
+ let s=await r.json();
+ bal.textContent="$"+s.balance.toFixed(2);
+ price.textContent="Gold: "+s.last_price.toFixed(2);
+ run.textContent="Last run: "+new Date(s.last_run).toLocaleTimeString();
+ ai.textContent=s.ai_paused?"⏸ PAUSED":"▶ RUNNING";
+ ai.className="big "+(s.ai_paused?"red":"green");
+ reason.textContent=s.ai_reason||"Adaptive AI watching market";
+ collect.textContent="Learning prices: "+s.prices.length+" / 20"+(s.prices.length>=20?" ✅ Ready to trade":"");
+ trade.textContent=s.open_trade?JSON.stringify(s.open_trade,null,2):"None - waiting for setup";
+ let st=Object.entries(s.stats||{});
+ stats.innerHTML=st.length?st.map(([k,v])=>k+": "+v.trades+" trades, "+v.wins+" wins, $"+v.profit).join("<br>"):"No trades yet";
+ hist.innerHTML=s.history.length?s.history.slice().reverse().map(t=>t.strategy+" "+t.side+" $"+t.pnl).join("<br>"):"No closed trades";
+}
+load();setInterval(load,30000);
+</script></body></html>
