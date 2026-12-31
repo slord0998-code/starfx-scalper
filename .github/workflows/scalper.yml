@@ -1,0 +1,12 @@
+name: StarFX Scalper
+on: [workflow_dispatch]
+jobs:
+  scalp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install websockets
+      - run: python scalper.py
+        env:
+          DERIV_TOKEN: ${{ secrets.DERIV_TOKEN }}
