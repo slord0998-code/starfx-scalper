@@ -1,32 +1,23 @@
-name: STARFX Cloud Bot V2
+name: StarFx Scalper
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 * * * *"
-concurrency:
-  group: starfx-bot
-  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-      - name: Run bot loop
-        run: |
+          python-version: '3.11'
+      - run: pip install websocket-client
+      - run: python scalper.py
+        env:
+          DERIV_TOKEN: ${{ secrets.DERIV_TOKEN }}
+      - run: |
           git config user.name "starfx-bot"
           git config user.email "bot@starfx.local"
-          for i in $(seq 1 11); do
-            echo "Cycle $i $(date -u)"
-            git pull --rebase origin main || true
-            python bot.py || true
-            git add state.json
-            git commit -m "bot cycle" || echo "no change"
-            git push origin main || (git pull --rebase origin main && git push origin main) || true
-            if [ "$i" -lt 11 ]; then sleep 300; fi
-          done
+          git add status.json
+          git commit -m "update status" || echo "no change"
+          git push
