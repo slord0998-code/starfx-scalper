@@ -4,7 +4,8 @@
   "history": [],
   "prices": [
     3566.209961,
-    3560.75
+    3560.75,
+    3564.620117
   ],
   "stats": {},
   "consecutive_losses": 0,
@@ -16,7 +17,7 @@
     "active": false,
     "params": {}
   },
-  "last_run": "2026-12-31T08:20:49.087924+00:00",
-  "last_price": 3560.75,
+  "last_run": "2026-12-31T08:25:50.911069+00:00",
+  "last_price": 3564.620117,
   "volatility": 0
 }
