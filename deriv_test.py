@@ -9,10 +9,9 @@ url = json.loads(urllib.request.urlopen(req).read())["data"]["url"]
 
 async def main():
     async with websockets.connect(url) as ws:
-        await ws.send(json.dumps({"balance": 1}))
-        print("BALANCE", (await ws.recv())[:1000])
-        await ws.send(json.dumps({"active_symbols": "brief"}))
+        await ws.send(json.dumps({"ticks_history": "R_100", "count": 20, "end": "latest", "style": "ticks"}))
         msg = json.loads(await ws.recv())
-        syms = [s.get("symbol") or s.get("underlying_symbol") for s in msg.get("active_symbols", [])]
-        print("SYMBOLS", [s for s in syms if s and ("100" in s or "R_" in s)][:30])
+        print("TICKS", msg.get("history", {}).get("prices", [])[-5:], msg.get("error"))
+        await ws.send(json.dumps({"proposal": 1, "amount": 1, "basis": "stake", "contract_type": "CALL", "currency": "USD", "duration": 5, "duration_unit": "t", "symbol": "R_100"}))
+        print("PROPOSAL", (await ws.recv())[:1200])
 asyncio.run(main())
