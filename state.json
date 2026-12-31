@@ -1,5 +1,5 @@
 {
-  "balance": 10,
+  "balance": 10.0,
   "open_trade": null,
   "history": [],
   "prices": [
@@ -25,7 +25,8 @@
     3568.090088,
     3566.51001,
     3565.129883,
-    3565.22998
+    3565.22998,
+    3567.0
   ],
   "stats": {},
   "consecutive_losses": 0,
@@ -37,7 +38,17 @@
     "active": false,
     "params": {}
   },
-  "last_run": "2026-12-31T09:55:05.389380+00:00",
-  "last_price": 3565.22998,
-  "volatility": 4.77
+  "last_run": "2026-12-31T09:57:02.362550+00:00",
+  "last_price": 3567.0,
+  "volatility": 3.765,
+  "votes": {
+    "ema_trend": "BUY",
+    "sr_bounce": "HOLD",
+    "session_breakout": "HOLD"
+  },
+  "rsi": 73.93,
+  "ema9": 3566.84,
+  "ema21": 3566.44,
+  "signal": "HOLD",
+  "reason": "No majority BUY 1 SELL 0 RSI 73.9 EMA9 3566.84 EMA21 3566.44"
 }
