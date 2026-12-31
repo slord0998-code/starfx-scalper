@@ -1,12 +1,12 @@
 {
-  "balance": 10.46,
+  "balance": 10.2,
   "open_trade": {
     "side": "SELL",
-    "entry": 3551.899902,
+    "entry": 3554.52002,
     "strategy": "mixed_vote",
-    "opened_at": "2026-12-31T10:28:41.860327+00:00",
-    "tp": 3547.9,
-    "sl": 3553.9
+    "opened_at": "2026-12-31T10:48:47.810993+00:00",
+    "tp": 3550.52,
+    "sl": 3556.52
   },
   "history": [
     {
@@ -20,6 +20,18 @@
       "result": "TP",
       "pnl": 0.46,
       "closed_at": "2026-12-31T10:28:41.860327+00:00"
+    },
+    {
+      "side": "SELL",
+      "entry": 3551.899902,
+      "strategy": "mixed_vote",
+      "opened_at": "2026-12-31T10:28:41.860327+00:00",
+      "tp": 3547.9,
+      "sl": 3553.9,
+      "exit": 3554.52002,
+      "result": "SL",
+      "pnl": -0.26,
+      "closed_at": "2026-12-31T10:48:47.810993+00:00"
     }
   ],
   "prices": [
@@ -56,13 +68,14 @@
     3551.899902,
     3550.699951,
     3550.52002,
-    3550.73999
+    3550.73999,
+    3554.52002
   ],
   "stats": {
     "mixed_vote": {
       "wins": 1,
-      "losses": 0,
-      "pnl": 0.46
+      "losses": 1,
+      "pnl": 0.2
     }
   },
   "consecutive_losses": 0,
@@ -74,19 +87,19 @@
     "active": false,
     "params": {}
   },
-  "last_run": "2026-12-31T10:43:46.344975+00:00",
-  "last_price": 3550.73999,
-  "volatility": 6.8461,
+  "last_run": "2026-12-31T10:48:47.810993+00:00",
+  "last_price": 3554.52002,
+  "volatility": 6.9265,
   "votes": {
     "ema_trend": "SELL",
     "rsi": "SELL",
-    "smc": "SELL",
-    "sr_bounce": "BUY",
-    "session_breakout": "SELL"
+    "smc": "HOLD",
+    "sr_bounce": "HOLD",
+    "session_breakout": "HOLD"
   },
-  "rsi": 11.44,
-  "ema9": 3559.99,
-  "ema21": 3563.0,
+  "rsi": 25.72,
+  "ema9": 3555.25,
+  "ema21": 3559.44,
   "signal": "SELL",
-  "reason": "Votes BUY 1 SELL 4 RSI 11.4 EMA9 3559.99 EMA21 3563.00"
+  "reason": "Votes BUY 0 SELL 2 RSI 25.7 EMA9 3555.25 EMA21 3559.44"
 }
