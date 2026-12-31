@@ -1,96 +1,30 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>STARFX Scalper</title>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StarFx Scalper</title>
 <style>
-body{margin:0;background:#07090d;color:#fff;font-family:Arial;padding:16px 16px 95px}
-.top{display:flex;justify-content:space-between}.logo{font-size:24px;font-weight:900}.logo span{color:#f5c542}
-.badge{background:#13251a;color:#35e07a;padding:6px 10px;border-radius:20px;font-size:12px;height:fit-content}
-.card{background:#11151d;border:1px solid #222a38;border-radius:18px;padding:16px;margin:14px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.label{color:#8b95a7;font-size:12px}
-.big{font-size:30px;font-weight:900}.green{color:#35e07a}.red{color:#ff4d5e}
-button{width:100%;padding:16px;border:0;border-radius:14px;font-size:16px;font-weight:900;margin:8px 0}
-.auto{background:#f5c542}.kill{background:#e51f2f;color:#fff}.grey{background:#222a38;color:#fff}
-.strat{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #222a38}
-input{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #333;background:#0b0f16;color:#fff;box-sizing:border-box}
-.page{display:none}.page.active{display:block}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#0d1118;display:flex;z-index:9}
-.nav button{background:none;color:#8b95a7;font-size:12px;margin:0;padding:12px 0}
-.nav button.on{color:#f5c542}canvas{width:100%;height:150px}
-.trade{padding:10px 0;border-bottom:1px solid #222a38;font-size:14px}
+body{background:#0b0f14;color:#fff;font-family:Arial;padding:16px}
+.card{background:#151c24;border-radius:16px;padding:16px;margin:12px 0}
+.big{font-size:32px;font-weight:bold}
+.green{color:#22c55e}.red{color:#ef4444}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #222}
 </style></head><body>
-<div class="top"><div class="logo">STAR<span>FX</span> Scalper</div><div class="badge">● LIVE DEMO</div></div>
-<p style="color:#8b95a7">Headway Demo · Real Prices · V3</p>
-<section id="dashboard" class="page active">
-<div class="card"><div class="label">BALANCE / EQUITY</div><div class="big" id="equity">$10,000.00</div>
-<div class="grid"><div><div class="label">DAY P/L</div><b class="green" id="plEl">+$0.00</b></div>
-<div><div class="label">OPEN</div><b id="openEl">0 / 3</b></div>
-<div><div class="label">WIN RATE</div><b id="winEl">0%</b></div>
-<div><div class="label">RSI (Gold)</div><b id="rsiEl">--</b></div></div>
-<canvas id="chart" width="600" height="220"></canvas></div>
-<div class="card"><h3>🤖 AUTOPILOT</h3><p id="statusTxt" style="color:#8b95a7">Bot is OFF</p>
-<button class="auto" id="botBtn" onclick="toggleBot()">▶ START AUTOPILOT</button>
-<button class="kill" onclick="kill()">🛑 KILL SWITCH</button>
-<button class="grey" onclick="reset()">↺ RESET DEMO $10,000</button></div>
-<div class="card"><h3>🌍 LIVE MARKETS</h3>
-<p>XAUUSD (Gold) <b class="green" id="goldEl">loading...</b></p>
-<p>BTCUSD <b class="green" id="btcEl">loading...</b></p>
-<p>ETHUSD <b id="ethEl">--</b> · SOLUSD <b id="solEl">--</b></p>
-<p style="color:#8b95a7" id="feedTxt">Connecting live feed...</p></div></section>
-<section id="chartPage" class="page"><div class="card"><h3>📊 CHART - GOLD LIVE</h3>
-<canvas id="chart2" width="600" height="300"></canvas><p id="chartPrice" class="green"></p>
-<button class="auto" onclick="manual('BUY')">BUY GOLD</button>
-<button class="kill" onclick="manual('SELL')">SELL GOLD</button></div></section>
-<section id="strategies" class="page"><div class="card"><h3>🧠 STRATEGIES</h3><div id="strats"></div>
-<button class="auto" onclick="allStrat(true)">TURN ALL ON</button>
-<button class="grey" onclick="allStrat(false)">TURN ALL OFF</button></div></section>
-<section id="broker" class="page"><div class="card"><h3>🏦 HEADWAY DEMO</h3>
-<input id="login" placeholder="Headway Login Number">
-<input id="server" placeholder="Server e.g. Headway-Demo">
-<input id="pass" type="password" placeholder="Trading Password">
-<button class="auto" onclick="connect()">CONNECT DEMO</button>
-<button class="grey" onclick="disconnect()">DISCONNECT</button>
-<p id="brokerTxt" style="color:#8b95a7">Not connected - paper demo</p></div></section>
-<section id="history" class="page"><div class="card"><h3>🕘 TRADE HISTORY</h3>
-<div id="histList"><p style="color:#8b95a7">No trades yet.</p></div>
-<button class="grey" onclick="clearHist()">CLEAR HISTORY</button></div></section>
-<nav class="nav">
-<button class="on" onclick="show('dashboard',this)">🏠<br>Dashboard</button>
-<button onclick="show('chartPage',this)">📊<br>Chart</button>
-<button onclick="show('strategies',this)">🧠<br>Strategies</button>
-<button onclick="show('broker',this)">🏦<br>Broker</button>
-<button onclick="show('history',this)">🕘<br>History</button></nav>
+<h1>⭐ StarFx Scalper</h1>
+<div class="card"><div id="symbol">R_100</div><div class="big" id="price">-</div><div id="updated">Loading...</div></div>
+<div class="card">
+<div class="row"><span>Balance</span><b id="balance">-</b></div>
+<div class="row"><span>PnL</span><b id="pnl">-</b></div>
+<div class="row"><span>Wins / Losses</span><b id="wl">-</b></div>
+</div>
+<div class="card"><h3>Trades</h3><div id="trades"></div></div>
 <script>
-let bal=10000,pl=0,wins=0,losses=0,bot=false,goldP=0,btcP=0,ticks=[],eqHist=[10000],positions=[];
-let names=["EMA Trend Scalper","SMC / ICT","Session Breakout","S&R Bounce","RSI 10 Scalper"];
-let stats=names.map(()=>({t:0,p:0}));
-names.forEach((n,i)=>strats.innerHTML+=`<div class="strat"><div><b>${n}</b><br><small id="s${i}" style="color:#8b95a7">0 trades · $0.00</small></div><input type="checkbox" checked id="c${i}" style="width:26px;height:26px"></div>`);
-function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
-function ema(a,n){let k=2/(n+1),e=a[0];a.forEach(v=>e=v*k+e*(1-k));return e}
-function rsi(a){if(a.length<11)return 50;let g=0,l=0;for(let i=a.length-10;i<a.length;i++){let d=a[i]-a[i-1];d>0?g+=d:l-=d}return l?100-100/(1+g/l):100}
-function draw(id,data){let c=document.getElementById(id),x=c.getContext('2d');if(data.length<2)return;let mn=Math.min(...data),mx=Math.max(...data),rg=(mx-mn)||1;x.clearRect(0,0,600,300);x.strokeStyle='#f5c542';x.lineWidth=4;x.beginPath();data.forEach((v,i)=>{let px=i*600/(data.length-1),py=200-((v-mn)/rg)*170;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()}
-function update(){equity.textContent='$'+(bal+pl).toFixed(2);plEl.textContent=(pl>=0?'+$':'-$')+Math.abs(pl).toFixed(2);plEl.className=pl>=0?'green':'red';openEl.textContent=positions.length+' / 3';let t=wins+losses;winEl.textContent=t?Math.round(wins/t*100)+'%':'0%';rsiEl.textContent=ticks.length>10?rsi(ticks).toFixed(0):'--';draw('chart',ticks.slice(-60));draw('chart2',ticks.slice(-60))}
-function toggleBot(){bot=!bot;botBtn.textContent=bot?'⏸ STOP AUTOPILOT':'▶ START AUTOPILOT';statusTxt.textContent=bot?'✅ Bot ON - scanning live Gold...':'Bot is OFF'}
-function kill(){bot=false;positions=[];botBtn.textContent='▶ START AUTOPILOT';statusTxt.textContent='🛑 KILL SWITCH - stopped';update()}
-function reset(){pl=0;wins=losses=0;positions=[];update();alert('Reset $10,000')}
-function allStrat(v){names.forEach((n,i)=>document.getElementById('c'+i).checked=v)}
-function connect(){if(!login.value||!server.value)return alert('Enter Login and Server');brokerTxt.innerHTML='✅ Saved: '+login.value+' @ '+server.value;alert('Saved!')}
-function disconnect(){brokerTxt.textContent='Not connected';login.value=server.value=pass.value=''}
-function addHist(txt,p){if(histList.innerText.includes('No trades'))histList.innerHTML='';histList.innerHTML=`<div class="trade">${txt}<br><b class="${p>=0?'green':'red'}">${p>=0?'+':''}$${p.toFixed(2)}</b> <small style="color:#8b95a7">${new Date().toLocaleTimeString()}</small></div>`+histList.innerHTML}
-function clearHist(){histList.innerHTML='<p style="color:#8b95a7">No trades yet.</p>'}
-function openTrade(i,side,reason){if(positions.length>=3||positions.find(p=>p.i==i))return;positions.push({i,side,entry:goldP,reason,time:Date.now()});statusTxt.textContent='✅ '+side+' Gold @ '+goldP.toFixed(2)+' · '+reason;update()}
-function manual(side){openTrade(99,side,'Manual')}
-function checkStrategies(){if(!bot||ticks.length<25)return;let e9=ema(ticks.slice(-30),9),e21=ema(ticks.slice(-30),21),r=rsi(ticks),hi=Math.max(...ticks.slice(-20)),lo=Math.min(...ticks.slice(-20));
-if(document.getElementById('c0').checked&&e9>e21&&r<70)openTrade(0,'BUY','EMA 9>21 trend');
-if(document.getElementById('c0').checked&&e9<e21&&r>30)openTrade(0,'SELL','EMA 9<21 trend');
-if(document.getElementById('c1').checked&&goldP>=hi)openTrade(1,'BUY','SMC BOS breakout');
-if(document.getElementById('c1').checked&&goldP<=lo)openTrade(1,'SELL','SMC BOS breakdown');
-if(document.getElementById('c2').checked&&goldP>hi-0.01)openTrade(2,'BUY','Session breakout high');
-if(document.getElementById('c3').checked&&goldP<=lo+0.5)openTrade(3,'BUY','S&R support bounce');
-if(document.getElementById('c3').checked&&goldP>=hi-0.5)openTrade(3,'SELL','S&R resistance bounce');
-if(document.getElementById('c4').checked&&r<30)openTrade(4,'BUY','RSI oversold '+r.toFixed(0));
-if(document.getElementById('c4').checked&&r>70)openTrade(4,'SELL','RSI overbought '+r.toFixed(0));}
-function checkClose(){positions=positions.filter(p=>{let diff=p.side=='BUY'?goldP-p.entry:p.entry-goldP;let profit=diff*10;if(profit>=30||profit<=-20||Date.now()-p.time>90000){pl+=profit;profit>0?wins++:losses++;if(p.i<5){stats[p.i].t++;stats[p.i].p+=profit;document.getElementById('s'+p.i).textContent=stats[p.i].t+' trades · $'+stats[p.i].p.toFixed(2)}addHist(p.side+' XAUUSD '+p.entry.toFixed(2)+' → '+goldP.toFixed(2)+'<br>'+p.reason,profit);return false}return true})}
-async function feed(){try{let syms=['PAXGUSDT','BTCUSDT','ETHUSDT','SOLUSDT'];let r=await fetch('https://api.binance.com/api/v3/ticker/price?symbols='+JSON.stringify(syms));let d=await r.json();let m={};d.forEach(x=>m[x.symbol]=parseFloat(x.price));goldP=m.PAXGUSDT;btcP=m.BTCUSDT;goldEl.textContent=goldP.toFixed(2);btcEl.textContent=btcP.toFixed(0);ethEl.textContent=m.ETHUSDT.toFixed(0);solEl.textContent=m.SOLUSDT.toFixed(2);chartPrice.textContent='GOLD '+goldP.toFixed(2);feedTxt.textContent='✅ Live feed · '+new Date().toLocaleTimeString();ticks.push(goldP);if(ticks.length>200)ticks.shift();checkStrategies();checkClose();update()}catch(e){feedTxt.textContent='⚠️ Live feed blocked, retrying...'}}
-feed();setInterval(feed,3000);update();
+async function load(){
+ const r=await fetch('status.json?t='+Date.now()); const s=await r.json();
+ symbol.textContent=s.symbol; price.textContent=s.price;
+ updated.textContent='Updated: '+s.updated;
+ balance.textContent='$'+s.balance;
+ pnl.textContent='$'+s.pnl; pnl.className=s.pnl>=0?'green':'red';
+ wl.textContent=s.wins+' / '+s.losses;
+ trades.innerHTML=s.trades.map(t=>`<div class="row"><span>${t.direction} @ ${t.price}</span><b class="${t.profit>=0?'green':'red'}">$${t.profit}</b></div>`).join('')||'No trades yet';
+}
+load(); setInterval(load,15000);
 </script></body></html>
