@@ -21,7 +21,7 @@ def ema(prices, n):
     for p in prices[1:]: e = p*k + e*(1-k)
     return e
 
-ws = create_connection("wss://ws.derivws.com/websockets/v3?app_id=1089")
+ws = create_connection("wss://ws.binaryws.com/websockets/v3?app_id=1089")
 def send(x):
     ws.send(json.dumps(x)); return json.loads(ws.recv())
 
