@@ -1,130 +1,108 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>STARFX Cloud4</title><style>
-body{background:#070b14;color:#fff;font-family:Arial;margin:0;padding:16px}
-.card{background:#111827;border:1px solid #263247;border-radius:18px;padding:16px;margin:12px 0}
-h1,h3{color:#f5c542}.big{font-size:34px;font-weight:bold}
-button{background:#f5c542;border:0;border-radius:12px;padding:14px;font-weight:bold;width:100%;margin:6px 0}
-.green{background:#22c55e}.dark{background:#263247;color:#fff}
-input,select{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #334155;background:#0b1220;color:#fff;margin:5px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#0b1220;border-radius:12px;padding:12px}
-small{color:#94a3b8}.row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #263247}
-.sw{width:58px;height:32px;border-radius:20px;background:#475569;position:relative;flex:none}
-.sw:after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;top:3px;left:3px}
-.sw.on{background:#22c55e}.sw.on:after{left:29px}canvas{width:100%;height:150px;background:#0b1220;border-radius:12px}
-.win{color:#22c55e}.loss{color:#ef4444}#msg,#btmsg{color:#f5c542}
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StarFX Scalper</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#0b0e14;color:#e6e6e6;padding:14px}
+h1{font-size:24px;margin:4px 0}.sub{color:#8b93a7;font-size:13px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#151a24;border:1px solid #263044;border-radius:14px;padding:14px;margin-bottom:10px}
+.label{color:#8b93a7;font-size:12px;text-transform:uppercase}
+.big{font-size:28px;font-weight:bold;margin-top:4px}
+.buy{color:#22c55e}.sell{color:#ef4444}.hold{color:#eab308}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #222b3d}
+.row:last-child{border:0}canvas{width:100%;height:180px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:7px 4px;border-bottom:1px solid #222b3d;text-align:left}
+.badge{padding:3px 9px;border-radius:20px;background:#263044;font-size:12px}
 </style></head><body>
-<h1>⭐ STARFX CLOUD4</h1><small>Dashboard + Backtest Lab</small>
-<div class="card"><small>GOLD</small><div class="big" id="price">Loading...</div><div id="state"></div>
-<canvas id="chart" width="700" height="220"></canvas>
-<button onclick="loadState()">↻ REFRESH</button></div>
+<h1>⭐ StarFX Scalper</h1>
+<div class="sub">XAU/USD cloud bot • auto-refresh 30s • <span id="updated">loading</span></div>
 
-<div class="card"><h3>🧪 BACKTEST LAB</h3>
-<label>Market</label><select id="market" onchange="fillSymbols()">
-<option value="crypto">Crypto</option><option value="fx">FX Pairs</option></select>
-<label>Symbol</label><select id="symbol"></select>
-<label>Strategy</label><select id="strat">
-<option value="ema">EMA Trend Scalp</option><option value="rsi">RSI Reversal</option>
-<option value="smc">SMC Break of Structure</option><option value="sr">SR Bounce</option>
-<option value="breakout">Session Breakout</option></select>
-<div class="grid"><div><label>Timeframe</label><select id="tf">
-<option>1m</option><option selected>5m</option><option>15m</option><option>1h</option></select></div>
-<div><label>Candles</label><select id="limit"><option>200</option><option selected>500</option><option>1000</option></select></div>
-<div><label>TP %</label><input id="tp" type="number" step="0.01" value="0.20"></div>
-<div><label>SL %</label><input id="sl" type="number" step="0.01" value="0.12"></div></div>
-<button class="green" onclick="backtest()">▶ RUN BACKTEST</button><div id="btmsg"></div>
-<div class="grid" id="btstats"></div><canvas id="eq" width="700" height="220"></canvas>
-<div id="trades"></div></div>
+<div class="grid">
+<div class="card"><div class="label">Gold Price</div><div class="big" id="price">--</div></div>
+<div class="card"><div class="label">Signal</div><div class="big" id="signal">--</div></div>
+<div class="card"><div class="label">Balance</div><div class="big" id="balance">--</div></div>
+<div class="card"><div class="label">Floating P/L</div><div class="big" id="floating">$0.00</div></div>
+</div>
 
-<div class="card"><h3>🔐 App Token</h3><input id="tok" type="password" placeholder="Paste token only here">
-<button class="dark" onclick="saveTok()">SAVE TOKEN</button></div>
-<div class="card"><h3>🎛 Strategy Switches</h3><div id="switches"></div>
-<button class="green" onclick="runBot()">▶ RUN BOT NOW</button><div id="msg"></div></div>
+<div class="card"><div class="label">Open Position</div><div id="position">No open position</div></div>
+
+<div class="card"><div class="label">Price Chart</div><canvas id="chart" width="700" height="360"></canvas></div>
+
+<div class="card"><div class="label">Bot Decision</div>
+<div class="row"><span>Reason</span><b id="reason">--</b></div>
+<div class="row"><span>RSI</span><b id="rsi">--</b></div>
+<div class="row"><span>EMA 9 / 21</span><b id="ema">--</b></div>
+<div class="row"><span>Volatility</span><b id="vol">--</b></div>
+<div class="row"><span>Prices Collected</span><b id="count">--</b></div>
+<div id="votes"></div></div>
+
+<div class="card"><div class="label">Performance</div>
+<div class="row"><span>Closed Trades</span><b id="trades">0</b></div>
+<div class="row"><span>Wins / Losses</span><b id="wl">0 / 0</b></div>
+<div class="row"><span>Win Rate</span><b id="winrate">0%</b></div>
+<div class="row"><span>Realized P/L</span><b id="realized">$0.00</b></div></div>
+
+<div class="card"><div class="label">Trade History</div><div id="history">No closed trades yet</div></div>
 
 <script>
-const OWNER="slord0998-code",REPO="starfx-scalper",api=`https://api.github.com/repos/${OWNER}/${REPO}`;
-let cfg={};const $=id=>document.getElementById(id),msg=t=>$("msg").textContent=t;
-const token=()=>localStorage.getItem("starfx_token")||"";
-$("tok").value=token()?"••••••••":"";
-function saveTok(){let v=$("tok").value.trim();if(v&&!v.includes("•"))localStorage.setItem("starfx_token",v);msg("✅ Token saved");loadConfig()}
-function headers(){return{Authorization:"Bearer "+token(),Accept:"application/vnd.github+json","Content-Type":"application/json"}}
-function draw(id,data,color="#f5c542"){let c=$(id),x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);
-if(data.length<2)return;let mn=Math.min(...data),mx=Math.max(...data),rg=mx-mn||1;
-x.strokeStyle=color;x.lineWidth=3;x.beginPath();
-data.forEach((v,i)=>{let px=i/(data.length-1)*680+10,py=200-(v-mn)/rg*180;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()}
-async function loadState(){try{let s=await(await fetch("state.json?t="+Date.now())).json();
-let p=s.price||s.last_price||0,h=s.prices||s.history||s.price_history||[];
-$("price").textContent="$"+Number(p).toFixed(2);
-let t=s.last_run||s.updated_at||"";let local=t?new Date(t.replace(" ","T")+(t.includes("Z")?"":"Z")).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"--";
-$("state").innerHTML=`Balance <b>$${s.balance??s.equity??"--"}</b> • Learning <b>${h.length}/20</b><br>Last run <b>${local}</b> • Signal <b>${s.signal||"Waiting"}</b>`;
-draw("chart",h.map(v=>typeof v==="number"?v:v.price||v.close));}catch(e){$("state").textContent="State failed"}}
-async function loadConfig(){try{
-if(token()){let d=await(await fetch(api+"/contents/config.json",{headers:headers()})).json();
-cfg=JSON.parse(atob(d.content.replace(/\n/g,"")))}
-else cfg=await(await fetch("config.json?t="+Date.now())).json();renderSw()}catch(e){}}
-function paths(o,p="",out=[]){for(let k in o){let q=p?p+"."+k:k;
-typeof o[k]==="boolean"?out.push([q,o[k]]):o[k]&&typeof o[k]==="object"&&paths(o[k],q,out)}return out}
-function renderSw(){$("switches").innerHTML=paths(cfg).map(([p,v])=>
-`<div class="row"><span>${p.replaceAll("_"," ").toUpperCase()}<br><small>${v?"ON":"OFF"}</small></span>
-<div class="sw ${v?"on":""}" onclick="toggleCfg('${p}')"></div></div>`).join("")}
-const getP=p=>p.split(".").reduce((x,k)=>x[k],cfg);
-function setP(p,v){let a=p.split("."),o=cfg;while(a.length>1)o=o[a.shift()];o[a[0]]=v}
-async function toggleCfg(p){if(!token())return msg("Save token first");
-setP(p,!getP(p));renderSw();msg("Saving...");
-let d=await(await fetch(api+"/contents/config.json",{headers:headers()})).json();
-let r=await fetch(api+"/contents/config.json",{method:"PUT",headers:headers(),
-body:JSON.stringify({message:"app toggle "+p,content:btoa(JSON.stringify(cfg,null,2)),sha:d.sha,branch:"main"})});
-msg(r.ok?"✅ Saved "+p:"❌ Failed "+r.status)}
-async function runBot(){if(!token())return msg("Save token first");msg("Starting...");
-let r=await fetch(api+"/actions/workflows/bot2.yml/dispatches",{method:"POST",headers:headers(),body:JSON.stringify({ref:"main"})});
-msg(r.status===204?"✅ Bot started":"❌ Failed "+r.status)}
-const CRYPTO=["BTCUSDT","ETHUSDT","SOLUSDT","XRPUSDT","BNBUSDT","DOGEUSDT","PAXGUSDT"];
-const FX=[["eurusd","EUR/USD"],["gbpusd","GBP/USD"],["usdjpy","USD/JPY"],["audusd","AUD/USD"],["usdchf","USD/CHF"],["xauusd","XAU/USD Gold"]];
-function fillSymbols(){$("symbol").innerHTML=$("market").value==="crypto"?
-CRYPTO.map(s=>`<option>${s}</option>`).join(""):FX.map(([v,n])=>`<option value="${v}">${n}</option>`).join("")}
-fillSymbols();
-function ema(a,n){let k=2/(n+1),e=a[0],out=[e];for(let i=1;i<a.length;i++){e=a[i]*k+e*(1-k);out.push(e)}return out}
-function rsi(c,i,n=14){let g=0,l=0;for(let j=i-n+1;j<=i;j++){let d=c[j]-c[j-1];d>0?g+=d:l-=d}
-return l===0?100:100-100/(1+g/l)}
-function signal(candles,i,strat,closes,e9,e21){
-let c=candles[i],r=rsi(closes,i),prev=candles.slice(i-20,i);
-let hi=Math.max(...prev.map(x=>x.h)),lo=Math.min(...prev.map(x=>x.l));
-if(strat==="ema")return e9[i]>e21[i]&&e9[i-1]<=e21[i-1]?"BUY":e9[i]<e21[i]&&e9[i-1]>=e21[i-1]?"SELL":null;
-if(strat==="rsi")return r<30?"BUY":r>70?"SELL":null;
-if(strat==="smc")return c.c>hi?"BUY":c.c<lo?"SELL":null;
-if(strat==="sr")return c.c<lo*1.001&&r<40?"BUY":c.c>hi*0.999&&r>60?"SELL":null;
-if(strat==="breakout")return c.c>hi&&c.c>c.o?"BUY":c.c<lo&&c.c<c.o?"SELL":null}
-async function getCandles(){
-if($("market").value==="crypto"){
-let u=`https://api.binance.com/api/v3/klines?symbol=${$("symbol").value}&interval=${$("tf").value}&limit=${$("limit").value}`;
-let d=await(await fetch(u)).json();
-return d.map(x=>({o:+x[1],h:+x[2],l:+x[3],c:+x[4]}));}
-let tf={ "1m":"5","5m":"5","15m":"15","1h":"60"}[$("tf").value];
-let u=`https://stooq.com/q/d/l/?s=${$("symbol").value}&i=${tf}`;
-let txt=await(await fetch(u)).text();
-return txt.trim().split("\n").slice(1).slice(-$("limit").value).map(r=>{let a=r.split(",");
-return{o:+a[3],h:+a[4],l:+a[5],c:+a[6]}}).filter(x=>x.c)}
-async function backtest(){$("btmsg").textContent="Fetching candles...";
-try{let candles=await getCandles();if(candles.length<50)throw "Not enough data";
-let closes=candles.map(x=>x.c),e9=ema(closes,9),e21=ema(closes,21);
-let tp=+$("tp").value/100,sl=+$("sl").value/100,pos=null,trades=[],eq=[100],bal=100;
-for(let i=25;i<candles.length;i++){let c=candles[i];
-if(pos){let hitTP=pos.side==="BUY"?c.h>=pos.entry*(1+tp):c.l<=pos.entry*(1-tp);
-let hitSL=pos.side==="BUY"?c.l<=pos.entry*(1-sl):c.h>=pos.entry*(1+sl);
-if(hitTP||hitSL){let pnl=(hitTP?tp:-sl)*100-0.04;bal*=1+pnl/100;eq.push(bal);
-trades.push({side:pos.side,entry:pos.entry,pnl,result:hitTP?"TP":"SL"});pos=null;continue}}
-if(!pos){let s=signal(candles,i,$("strat").value,closes,e9,e21);
-if(s)pos={side:s,entry:c.c}}}
-let wins=trades.filter(t=>t.pnl>0),loss=trades.filter(t=>t.pnl<=0);
-let gw=wins.reduce((a,t)=>a+t.pnl,0),gl=Math.abs(loss.reduce((a,t)=>a+t.pnl,0));
-let peak=100,dd=0;eq.forEach(v=>{peak=Math.max(peak,v);dd=Math.max(dd,(peak-v)/peak*100)});
-$("btmsg").textContent=`✅ ${candles.length} candles tested`;
-$("btstats").innerHTML=[["Trades",trades.length],["Winrate",trades.length?(wins.length/trades.length*100).toFixed(1)+"%":"0%"],
-["Net",((bal-100)>=0?"+":"")+(bal-100).toFixed(2)+"%"],["Profit Factor",gl?(gw/gl).toFixed(2):"∞"],
-["Max Drawdown",dd.toFixed(2)+"%"],["Final $100","$"+bal.toFixed(2)]]
-.map(([k,v])=>`<div class="stat"><small>${k}</small><br><b>${v}</b></div>`).join("");
-draw("eq",eq,"#22c55e");
-$("trades").innerHTML=trades.slice(-15).reverse().map(t=>
-`<div class="row"><span>${t.side} @ ${t.entry}</span><b class="${t.pnl>0?"win":"loss"}">${t.result} ${t.pnl.toFixed(2)}%</b></div>`).join("");
-}catch(e){$("btmsg").textContent="❌ Data failed: "+e+" (FX source may block browser, try crypto)"}}
-loadState();loadConfig();setInterval(loadState,30000);
+const $=id=>document.getElementById(id);
+const money=n=>"$"+Number(n||0).toFixed(2);
+function drawChart(prices){
+ const c=$("chart"),x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);
+ if(prices.length<2)return;
+ const min=Math.min(...prices),max=Math.max(...prices),pad=(max-min)*.15||1;
+ x.strokeStyle="#f5c542";x.lineWidth=4;x.beginPath();
+ prices.forEach((p,i)=>{
+  const px=i/(prices.length-1)*(c.width-30)+15;
+  const py=c.height-20-((p-min+pad)/((max-min)+pad*2))*(c.height-40);
+  i?x.lineTo(px,py):x.moveTo(px,py);
+ });x.stroke();
+ x.fillStyle="#8b93a7";x.font="24px Arial";
+ x.fillText(max.toFixed(2),15,30);x.fillText(min.toFixed(2),15,c.height-8);
+}
+async function load(){
+ try{
+  const s=await (await fetch("state.json?v="+Date.now())).json();
+  const price=Number(s.last_price||0),prices=(s.prices||[]).map(Number);
+  $("price").textContent=money(price);
+  $("signal").textContent=s.signal||"Waiting";
+  $("signal").className="big "+((s.signal||"").includes("BUY")?"buy":(s.signal||"").includes("SELL")?"sell":"hold");
+  $("balance").textContent=money(s.balance);
+  $("reason").textContent=s.reason||"--";
+  $("rsi").textContent=s.rsi??"--";
+  $("ema").textContent=(s.ema9??"--")+" / "+(s.ema21??"--");
+  $("vol").textContent=s.volatility??"--";
+  $("count").textContent=prices.length;
+  $("updated").textContent="updated "+new Date().toLocaleTimeString();
+  drawChart(prices);
+
+  $("votes").innerHTML=Object.entries(s.votes||{}).map(([k,v])=>
+   `<div class="row"><span>${k}</span><span class="badge ${v==="BUY"?"buy":v==="SELL"?"sell":"hold"}">${v}</span></div>`).join("");
+
+  const t=s.open_trade;let floating=0;
+  if(t){
+   const diff=t.side==="BUY"?price-t.entry:t.entry-price;
+   floating=diff*0.1;
+   $("position").innerHTML=`
+   <div class="row"><span>Side</span><b class="${t.side==="BUY"?"buy":"sell"}">${t.side} XAU/USD</b></div>
+   <div class="row"><span>Entry</span><b>${money(t.entry)}</b></div>
+   <div class="row"><span>Current</span><b>${money(price)}</b></div>
+   <div class="row"><span>Take Profit</span><b class="buy">${money(t.tp)}</b></div>
+   <div class="row"><span>Stop Loss</span><b class="sell">${money(t.sl)}</b></div>
+   <div class="row"><span>Opened</span><b>${new Date(t.opened_at).toLocaleString()}</b></div>`;
+  }else $("position").textContent="No open position";
+  $("floating").textContent=money(floating);
+  $("floating").className="big "+(floating>=0?"buy":"sell");
+
+  const h=s.history||[],wins=h.filter(x=>x.pnl>0).length,losses=h.filter(x=>x.pnl<=0).length;
+  $("trades").textContent=h.length;$("wl").textContent=wins+" / "+losses;
+  $("winrate").textContent=h.length?Math.round(wins/h.length*100)+"%":"0%";
+  $("realized").textContent=money(h.reduce((a,x)=>a+Number(x.pnl||0),0));
+  if(h.length)$("history").innerHTML="<table><tr><th>Side</th><th>Entry</th><th>Exit</th><th>Result</th><th>P/L</th></tr>"+
+   h.slice().reverse().map(x=>`<tr><td>${x.side}</td><td>${money(x.entry)}</td><td>${money(x.exit)}</td><td>${x.result}</td><td>${money(x.pnl)}</td></tr>`).join("")+"</table>";
+ }catch(e){$("updated").textContent="state.json loading error";}
+}
+load();setInterval(load,30000);
 </script></body></html>
