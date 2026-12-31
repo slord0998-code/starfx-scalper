@@ -5,7 +5,7 @@
   "strategies": {
     "sr_bounce": true,
     "session_breakout": true,
-    "ema_trend": false,
+    "ema_trend": true,
     "smc_ict": false,
     "rsi": false
   },
