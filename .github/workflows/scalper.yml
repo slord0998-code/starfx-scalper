@@ -31,10 +31,7 @@ jobs:
           git config user.email "actions@github.com"
           for i in $(seq 1 10); do
             echo "=== Loop $i $(date -u) ==="
-            if [ -f bot.py ]; then python bot.py;
-            elif [ -f main.py ]; then python main.py;
-            elif [ -f scalper.py ]; then python scalper.py;
-            else ls -la; echo "No bot file found"; exit 1; fi
+            python scalper.py
             git add -A
             git commit -m "trade update $i" || echo "nothing to commit"
             git push || echo "push failed"
