@@ -145,6 +145,7 @@
     3572.939941,
     3572.330078,
     3577.629883,
+    3577.629883,
     3577.629883
   ],
   "stats": {
@@ -165,9 +166,9 @@
   "shadow": {
     "active": false
   },
-  "last_run": "2027-01-01T05:43:57.644554+00:00",
+  "last_run": "2027-01-01T05:47:59.143105+00:00",
   "last_price": 3577.629883,
-  "volatility": 4.5886,
+  "volatility": 4.2012,
   "votes": {
     "ema_trend": "BUY",
     "big_trend": "BUY",
@@ -176,10 +177,10 @@
     "sr_bounce": "HOLD",
     "session_breakout": "HOLD"
   },
-  "rsi": 44.93,
-  "ema9": 3576.39,
-  "ema21": 3575.83,
+  "rsi": 39.17,
+  "ema9": 3576.64,
+  "ema21": 3576.0,
   "signal": "HOLD",
-  "reason": "No strict trend BUY 2 SELL 1 RSI 44.9",
+  "reason": "No strict trend BUY 2 SELL 1 RSI 39.2",
   "cooldown": 0
 }
