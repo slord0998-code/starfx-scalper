@@ -23,7 +23,7 @@ jobs:
           python-version: '3.11'
       - name: Install
         run: |
-          pip install -q requests
+          pip install -q requests websocket-client
           if [ -f requirements.txt ]; then pip install -q -r requirements.txt; fi
       - name: Trade loop
         run: |
