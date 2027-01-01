@@ -1,71 +1,71 @@
 {
   "symbol": "R_100",
-  "price": 317.39,
-  "balance": 9740.23,
-  "pnl": 36.22,
-  "wins": 9,
-  "losses": 1,
+  "price": 315.36,
+  "balance": 9757.29,
+  "pnl": 17.06,
+  "wins": 7,
+  "losses": 3,
   "trades": [
     {
       "direction": "PUT",
-      "price": 317.39,
+      "price": 315.36,
       "stake": 5,
       "profit": 4.58
     },
     {
       "direction": "PUT",
-      "price": 317.63,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "PUT",
-      "price": 317.63,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "PUT",
-      "price": 317.68,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "CALL",
-      "price": 317.76,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "CALL",
-      "price": 317.73,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "CALL",
-      "price": 317.81,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "CALL",
-      "price": 317.63,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "CALL",
-      "price": 317.55,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "CALL",
-      "price": 317.57,
+      "price": 315.24,
       "stake": 5,
       "profit": -5.0
+    },
+    {
+      "direction": "PUT",
+      "price": 315.42,
+      "stake": 5,
+      "profit": 4.58
+    },
+    {
+      "direction": "PUT",
+      "price": 315.42,
+      "stake": 5,
+      "profit": -5.0
+    },
+    {
+      "direction": "PUT",
+      "price": 315.67,
+      "stake": 5,
+      "profit": 4.58
+    },
+    {
+      "direction": "PUT",
+      "price": 315.55,
+      "stake": 5,
+      "profit": -5.0
+    },
+    {
+      "direction": "PUT",
+      "price": 315.79,
+      "stake": 5,
+      "profit": 4.58
+    },
+    {
+      "direction": "PUT",
+      "price": 315.93,
+      "stake": 5,
+      "profit": 4.58
+    },
+    {
+      "direction": "PUT",
+      "price": 316.08,
+      "stake": 5,
+      "profit": 4.58
+    },
+    {
+      "direction": "PUT",
+      "price": 316.18,
+      "stake": 5,
+      "profit": 4.58
     }
   ],
-  "updated": "2027-01-01 21:35:45 UTC"
+  "updated": "2027-01-01 21:41:48 UTC"
 }
