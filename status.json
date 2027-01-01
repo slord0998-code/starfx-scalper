@@ -1,71 +1,71 @@
 {
   "symbol": "R_100",
-  "price": 313.94,
-  "balance": 9831.27,
+  "price": 312.78,
+  "balance": 9838.75,
   "pnl": 7.48,
   "wins": 6,
   "losses": 4,
   "trades": [
     {
+      "direction": "PUT",
+      "price": 312.78,
+      "stake": 5,
+      "profit": 4.58
+    },
+    {
+      "direction": "PUT",
+      "price": 312.98,
+      "stake": 5,
+      "profit": 4.58
+    },
+    {
+      "direction": "PUT",
+      "price": 313.26,
+      "stake": 5,
+      "profit": 4.58
+    },
+    {
       "direction": "CALL",
-      "price": 313.94,
+      "price": 313.42,
       "stake": 5,
       "profit": -5.0
     },
     {
       "direction": "CALL",
-      "price": 313.87,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "CALL",
-      "price": 313.83,
+      "price": 313.45,
       "stake": 5,
       "profit": -5.0
     },
     {
       "direction": "CALL",
-      "price": 313.59,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "CALL",
-      "price": 313.43,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "PUT",
-      "price": 313.03,
-      "stake": 5,
-      "profit": -5.0
-    },
-    {
-      "direction": "PUT",
-      "price": 312.85,
-      "stake": 5,
-      "profit": -5.0
-    },
-    {
-      "direction": "PUT",
-      "price": 313.28,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "PUT",
-      "price": 313.3,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "PUT",
       "price": 313.34,
       "stake": 5,
       "profit": 4.58
+    },
+    {
+      "direction": "CALL",
+      "price": 313.35,
+      "stake": 5,
+      "profit": -5.0
+    },
+    {
+      "direction": "CALL",
+      "price": 312.93,
+      "stake": 5,
+      "profit": 4.58
+    },
+    {
+      "direction": "CALL",
+      "price": 312.65,
+      "stake": 5,
+      "profit": 4.58
+    },
+    {
+      "direction": "PUT",
+      "price": 312.56,
+      "stake": 5,
+      "profit": -5.0
     }
   ],
-  "updated": "2027-01-01 13:27:06 UTC"
+  "updated": "2027-01-01 13:33:12 UTC"
 }
