@@ -1,6 +1,13 @@
 {
   "balance": 10.48,
-  "open_trade": null,
+  "open_trade": {
+    "side": "BUY",
+    "entry": 3577.629883,
+    "strategy": "v4_strict",
+    "opened_at": "2027-01-01T05:52:00.761727+00:00",
+    "tp": 3582.63,
+    "sl": 3574.63
+  },
   "history": [
     {
       "side": "SELL",
@@ -146,6 +153,7 @@
     3572.330078,
     3577.629883,
     3577.629883,
+    3577.629883,
     3577.629883
   ],
   "stats": {
@@ -166,21 +174,21 @@
   "shadow": {
     "active": false
   },
-  "last_run": "2027-01-01T05:47:59.143105+00:00",
+  "last_run": "2027-01-01T05:52:00.761727+00:00",
   "last_price": 3577.629883,
-  "volatility": 4.2012,
+  "volatility": 3.7513,
   "votes": {
     "ema_trend": "BUY",
     "big_trend": "BUY",
-    "rsi": "SELL",
+    "rsi": "BUY",
     "smc": "HOLD",
     "sr_bounce": "HOLD",
     "session_breakout": "HOLD"
   },
-  "rsi": 39.17,
-  "ema9": 3576.64,
-  "ema21": 3576.0,
-  "signal": "HOLD",
-  "reason": "No strict trend BUY 2 SELL 1 RSI 39.2",
+  "rsi": 56.29,
+  "ema9": 3576.84,
+  "ema21": 3576.14,
+  "signal": "BUY",
+  "reason": "STRICT BUY votes B3 S0 RSI 56.3 TP5 SL3",
   "cooldown": 0
 }
