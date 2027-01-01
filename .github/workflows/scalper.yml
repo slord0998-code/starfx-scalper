@@ -1,27 +1,42 @@
 name: StarFx Scalper
+
 on:
   workflow_dispatch:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '2 * * * *'
+
 permissions:
   contents: write
+
+concurrency:
+  group: scalper
+  cancel-in-progress: false
+
 jobs:
-  run:
+  trade:
     runs-on: ubuntu-latest
+    timeout-minutes: 58
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install websocket-client requests
-      - run: python scalper.py
-        env:
-          DERIV_TOKEN: ${{ secrets.DERIV_TOKEN }}
-          DERIV_APP_ID: ${{ secrets.DERIV_APP_ID }}
-      - if: always()
+      - name: Install
         run: |
-          git config user.name "starfx-bot"
-          git config user.email "bot@starfx.local"
-          git add status.json
-          git commit -m "update status" || echo "no change"
-          git push
+          pip install -q requests
+          if [ -f requirements.txt ]; then pip install -q -r requirements.txt; fi
+      - name: Trade loop
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          for i in $(seq 1 10); do
+            echo "=== Loop $i $(date -u) ==="
+            if [ -f bot.py ]; then python bot.py;
+            elif [ -f main.py ]; then python main.py;
+            elif [ -f scalper.py ]; then python scalper.py;
+            else ls -la; echo "No bot file found"; exit 1; fi
+            git add -A
+            git commit -m "trade update $i" || echo "nothing to commit"
+            git push || echo "push failed"
+            if [ "$i" -lt 10 ]; then sleep 240; fi
+          done
