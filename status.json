@@ -1,71 +1,71 @@
 {
   "symbol": "R_100",
-  "price": 320.14,
-  "balance": 9732.39,
-  "pnl": 17.06,
-  "wins": 7,
-  "losses": 3,
+  "price": 320.13,
+  "balance": 9739.87,
+  "pnl": 7.48,
+  "wins": 6,
+  "losses": 4,
   "trades": [
     {
-      "direction": "PUT",
-      "price": 320.14,
+      "direction": "CALL",
+      "price": 320.13,
       "stake": 5,
       "profit": 4.58
     },
     {
       "direction": "PUT",
-      "price": 320.3,
+      "price": 320.06,
       "stake": 5,
       "profit": 4.58
     },
     {
       "direction": "CALL",
-      "price": 320.6,
+      "price": 320.24,
       "stake": 5,
       "profit": -5.0
     },
     {
       "direction": "CALL",
-      "price": 320.5,
+      "price": 320.22,
       "stake": 5,
       "profit": 4.58
     },
     {
       "direction": "CALL",
-      "price": 320.48,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "CALL",
-      "price": 320.37,
+      "price": 319.99,
       "stake": 5,
       "profit": 4.58
     },
     {
       "direction": "PUT",
-      "price": 320.3,
+      "price": 319.54,
       "stake": 5,
       "profit": -5.0
     },
     {
       "direction": "CALL",
-      "price": 320.39,
+      "price": 319.67,
+      "stake": 5,
+      "profit": -5.0
+    },
+    {
+      "direction": "CALL",
+      "price": 319.78,
+      "stake": 5,
+      "profit": -5.0
+    },
+    {
+      "direction": "CALL",
+      "price": 319.46,
       "stake": 5,
       "profit": 4.58
     },
     {
       "direction": "CALL",
-      "price": 320.29,
+      "price": 319.43,
       "stake": 5,
       "profit": 4.58
-    },
-    {
-      "direction": "PUT",
-      "price": 320.04,
-      "stake": 5,
-      "profit": -5.0
     }
   ],
-  "updated": "2027-01-02 10:20:32 UTC"
+  "updated": "2027-01-02 10:26:38 UTC"
 }
