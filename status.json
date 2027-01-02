@@ -1,71 +1,71 @@
 {
   "symbol": "R_100",
-  "price": 314.92,
-  "balance": 9695.91,
-  "pnl": 7.48,
-  "wins": 6,
-  "losses": 4,
+  "price": 315.19,
+  "balance": 9684.23,
+  "pnl": -11.68,
+  "wins": 4,
+  "losses": 6,
   "trades": [
     {
-      "direction": "PUT",
-      "price": 314.92,
-      "stake": 5,
-      "profit": -5.0
-    },
-    {
-      "direction": "PUT",
-      "price": 315.0,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
       "direction": "CALL",
-      "price": 315.24,
+      "price": 315.19,
       "stake": 5,
       "profit": -5.0
     },
     {
       "direction": "CALL",
-      "price": 315.26,
+      "price": 315.13,
+      "stake": 5,
+      "profit": -5.0
+    },
+    {
+      "direction": "CALL",
+      "price": 315.21,
+      "stake": 5,
+      "profit": -5.0
+    },
+    {
+      "direction": "PUT",
+      "price": 314.89,
+      "stake": 5,
+      "profit": -5.0
+    },
+    {
+      "direction": "PUT",
+      "price": 315.04,
       "stake": 5,
       "profit": 4.58
     },
     {
-      "direction": "CALL",
+      "direction": "PUT",
+      "price": 315.08,
+      "stake": 5,
+      "profit": -5.0
+    },
+    {
+      "direction": "PUT",
+      "price": 315.13,
+      "stake": 5,
+      "profit": 4.58
+    },
+    {
+      "direction": "PUT",
       "price": 315.01,
       "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "CALL",
-      "price": 314.97,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "CALL",
-      "price": 314.94,
-      "stake": 5,
       "profit": -5.0
     },
     {
-      "direction": "CALL",
-      "price": 314.75,
+      "direction": "PUT",
+      "price": 315.12,
       "stake": 5,
       "profit": 4.58
     },
     {
-      "direction": "CALL",
-      "price": 314.64,
+      "direction": "PUT",
+      "price": 315.28,
       "stake": 5,
       "profit": 4.58
-    },
-    {
-      "direction": "CALL",
-      "price": 314.85,
-      "stake": 5,
-      "profit": -5.0
     }
   ],
-  "updated": "2027-01-02 02:51:02 UTC"
+  "updated": "2027-01-02 02:57:05 UTC"
 }
