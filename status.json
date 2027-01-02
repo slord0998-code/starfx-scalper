@@ -1,71 +1,71 @@
 {
   "symbol": "R_100",
-  "price": 315.19,
-  "balance": 9684.23,
-  "pnl": -11.68,
-  "wins": 4,
-  "losses": 6,
+  "price": 317.09,
+  "balance": 9710.87,
+  "pnl": 26.64,
+  "wins": 8,
+  "losses": 2,
   "trades": [
     {
       "direction": "CALL",
-      "price": 315.19,
+      "price": 317.09,
+      "stake": 5,
+      "profit": 4.58
+    },
+    {
+      "direction": "CALL",
+      "price": 316.85,
+      "stake": 5,
+      "profit": 4.58
+    },
+    {
+      "direction": "CALL",
+      "price": 316.71,
+      "stake": 5,
+      "profit": 4.58
+    },
+    {
+      "direction": "CALL",
+      "price": 316.7,
       "stake": 5,
       "profit": -5.0
     },
     {
       "direction": "CALL",
-      "price": 315.13,
+      "price": 316.67,
+      "stake": 5,
+      "profit": 4.58
+    },
+    {
+      "direction": "CALL",
+      "price": 316.46,
+      "stake": 5,
+      "profit": 4.58
+    },
+    {
+      "direction": "CALL",
+      "price": 316.29,
+      "stake": 5,
+      "profit": 4.58
+    },
+    {
+      "direction": "CALL",
+      "price": 316.43,
       "stake": 5,
       "profit": -5.0
     },
     {
       "direction": "CALL",
-      "price": 315.21,
-      "stake": 5,
-      "profit": -5.0
-    },
-    {
-      "direction": "PUT",
-      "price": 314.89,
-      "stake": 5,
-      "profit": -5.0
-    },
-    {
-      "direction": "PUT",
-      "price": 315.04,
+      "price": 316.29,
       "stake": 5,
       "profit": 4.58
     },
     {
-      "direction": "PUT",
-      "price": 315.08,
-      "stake": 5,
-      "profit": -5.0
-    },
-    {
-      "direction": "PUT",
-      "price": 315.13,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "PUT",
-      "price": 315.01,
-      "stake": 5,
-      "profit": -5.0
-    },
-    {
-      "direction": "PUT",
-      "price": 315.12,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "PUT",
-      "price": 315.28,
+      "direction": "CALL",
+      "price": 316.21,
       "stake": 5,
       "profit": 4.58
     }
   ],
-  "updated": "2027-01-02 02:57:05 UTC"
+  "updated": "2027-01-02 03:03:08 UTC"
 }
