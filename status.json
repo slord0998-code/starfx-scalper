@@ -1,71 +1,71 @@
 {
   "symbol": "R_100",
-  "price": 321.16,
-  "balance": 9707.85,
-  "pnl": -11.68,
-  "wins": 4,
-  "losses": 6,
+  "price": 320.77,
+  "balance": 9715.33,
+  "pnl": 7.48,
+  "wins": 6,
+  "losses": 4,
   "trades": [
     {
       "direction": "PUT",
-      "price": 321.16,
+      "price": 320.77,
+      "stake": 5,
+      "profit": 4.58
+    },
+    {
+      "direction": "PUT",
+      "price": 320.84,
       "stake": 5,
       "profit": -5.0
+    },
+    {
+      "direction": "PUT",
+      "price": 320.94,
+      "stake": 5,
+      "profit": 4.58
+    },
+    {
+      "direction": "CALL",
+      "price": 321.05,
+      "stake": 5,
+      "profit": -5.0
+    },
+    {
+      "direction": "PUT",
+      "price": 320.74,
+      "stake": 5,
+      "profit": -5.0
+    },
+    {
+      "direction": "PUT",
+      "price": 320.78,
+      "stake": 5,
+      "profit": 4.58
     },
     {
       "direction": "PUT",
       "price": 321.18,
       "stake": 5,
-      "profit": -5.0
+      "profit": 4.58
     },
     {
       "direction": "CALL",
-      "price": 321.35,
-      "stake": 5,
-      "profit": -5.0
-    },
-    {
-      "direction": "PUT",
-      "price": 321.34,
+      "price": 321.59,
       "stake": 5,
       "profit": -5.0
     },
     {
       "direction": "CALL",
-      "price": 321.41,
-      "stake": 5,
-      "profit": -5.0
-    },
-    {
-      "direction": "CALL",
-      "price": 321.46,
+      "price": 321.57,
       "stake": 5,
       "profit": 4.58
     },
     {
       "direction": "CALL",
-      "price": 321.44,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "CALL",
-      "price": 321.44,
-      "stake": 5,
-      "profit": -5.0
-    },
-    {
-      "direction": "CALL",
-      "price": 320.88,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "CALL",
-      "price": 320.68,
+      "price": 321.1,
       "stake": 5,
       "profit": 4.58
     }
   ],
-  "updated": "2027-01-02 10:08:21 UTC"
+  "updated": "2027-01-02 10:14:26 UTC"
 }
