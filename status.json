@@ -1,71 +1,71 @@
 {
   "symbol": "R_100",
-  "price": 320.75,
-  "balance": 9731.21,
-  "pnl": -2.1,
-  "wins": 5,
-  "losses": 5,
+  "price": 320.39,
+  "balance": 9719.53,
+  "pnl": -11.68,
+  "wins": 4,
+  "losses": 6,
   "trades": [
     {
       "direction": "CALL",
-      "price": 320.75,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "CALL",
-      "price": 320.4,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "CALL",
-      "price": 320.12,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "CALL",
-      "price": 320.25,
-      "stake": 5,
-      "profit": -5.0
-    },
-    {
-      "direction": "CALL",
-      "price": 319.85,
-      "stake": 5,
-      "profit": 4.58
-    },
-    {
-      "direction": "PUT",
-      "price": 319.72,
-      "stake": 5,
-      "profit": -5.0
-    },
-    {
-      "direction": "CALL",
-      "price": 319.84,
-      "stake": 5,
-      "profit": -5.0
-    },
-    {
-      "direction": "CALL",
-      "price": 319.88,
+      "price": 320.39,
       "stake": 5,
       "profit": -5.0
     },
     {
       "direction": "PUT",
-      "price": 319.67,
+      "price": 320.08,
       "stake": 5,
       "profit": -5.0
     },
     {
       "direction": "PUT",
-      "price": 319.7,
+      "price": 319.97,
+      "stake": 5,
+      "profit": -5.0
+    },
+    {
+      "direction": "PUT",
+      "price": 320.31,
       "stake": 5,
       "profit": 4.58
+    },
+    {
+      "direction": "CALL",
+      "price": 320.22,
+      "stake": 5,
+      "profit": 4.58
+    },
+    {
+      "direction": "CALL",
+      "price": 320.37,
+      "stake": 5,
+      "profit": -5.0
+    },
+    {
+      "direction": "CALL",
+      "price": 320.27,
+      "stake": 5,
+      "profit": 4.58
+    },
+    {
+      "direction": "CALL",
+      "price": 320.28,
+      "stake": 5,
+      "profit": -5.0
+    },
+    {
+      "direction": "CALL",
+      "price": 319.9,
+      "stake": 5,
+      "profit": 4.58
+    },
+    {
+      "direction": "PUT",
+      "price": 319.62,
+      "stake": 5,
+      "profit": -5.0
     }
   ],
-  "updated": "2027-01-02 09:56:09 UTC"
+  "updated": "2027-01-02 10:02:16 UTC"
 }
